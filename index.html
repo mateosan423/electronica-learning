@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mesa del kit Arduino</title>
-<meta name="claude:search" content="Mesa de trabajo en 3D con las 36 clases de piezas de un kit Arduino UNO R3, modeladas y animadas sobre madera. Al tocar una pieza, se levanta, se puede girar y acercar, y muestra su nombre, la cantidad y qué hace. Se puede mover la cámara, filtrar por tipo y ver ideas de proyectos: al elegir uno, la mesa reúne las piezas que hacen falta y explica cómo funciona. También: catálogo 3D de componentes electrónicos, visor de sensores y módulos.">
+<meta name="claude:search" content="Mesa de trabajo en 3D con las 36 clases de piezas de un kit Arduino UNO R3, modeladas y animadas sobre madera. Al tocar una pieza, se levanta, se puede girar y acercar, y muestra su nombre, la cantidad y qué hace. Se puede mover la cámara, filtrar por tipo y ver ideas de proyectos: al elegir uno, la mesa reúne las piezas que hacen falta y explica cómo funciona, con un paso a paso animado donde cada pieza y cada cable van a su lugar. También: catálogo 3D de componentes electrónicos, visor de sensores y módulos.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffc93c,#22150b);--ink:light-dark(#24160a,#fbeedd);--sheet:light-dark(#fff,#2b1d12);--btn:light-dark(#fff6e6,#46301f);--sel:light-dark(#24160a,#ffc93c);--selt:light-dark(#fff6e6,#24160a)}
@@ -39,11 +39,12 @@ aside p{margin:0}#qty{font-weight:600;font-size:16px}
 #lb{overflow:auto;flex:1;padding:8px 24px 24px}#lb:focus{outline:0}
 .it{display:block;width:100%;text-align:start;background:none;border-radius:0;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);font:inherit;white-space:normal}.it b{display:block;font:700 21px/1.2 "Barlow Semi Condensed",Barlow,sans-serif}.it:hover b{text-decoration:underline;text-decoration-color:#ffc93c;text-decoration-thickness:3px}.it small{font-size:14px;font-weight:600}
 #lb h3{font:700 19px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:20px 0 8px}#lb p{margin:10px 0 0}#lb ol{margin:0;padding-left:22px}#lb li{margin-bottom:6px}.pz{display:flex;flex-wrap:wrap;gap:8px}.pz button{font-size:16px;white-space:normal;text-align:start;flex:0 1 auto}
+#arm{margin-top:14px;background:#ffc93c;color:#24160a}#lw{display:none;padding:12px 24px 18px;border-top:2px solid #ffc93c;gap:8px}.arm #lw{display:grid;grid-template-columns:1fr 1fr}#lw button{padding:0 8px}#anext{background:var(--sel);color:var(--selt)}#aagain{grid-column:1/-1}.lw2{list-style:none;padding:0!important;margin:14px 0 0!important}.lw2 li{display:grid;grid-template-columns:16px 1fr;gap:10px;align-items:start;padding:7px 0;margin:0!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);font-size:16px;line-height:1.35}.lw2 i{width:16px;height:16px;border-radius:50%;margin-top:3px;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent)}#lb .st{font-size:24px;margin:4px 0 0}#lb progress{width:100%;height:8px;accent-color:#ffc93c;margin-top:8px;display:block}
 #plus{align-self:start}#proy{background:var(--sel);color:var(--selt)}
 #tip{position:absolute;left:24px;bottom:22px;margin:0;font-weight:600;color:#24160a;visibility:hidden;pointer-events:none}.open #tip{visibility:visible}
 #load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;font-weight:600;pointer-events:none}
 @media(max-width:760px){header{padding:14px 16px}nav{padding:10px 16px 14px}header p{font-size:15px}.tools select{flex:1 1 120px}
-aside{inset:auto 10px 10px;width:auto;max-height:54%;padding:18px;gap:9px;transform:translateY(110%);font-size:16px}#tip{top:14px;bottom:auto;left:16px}#lab{width:auto;height:56%;max-height:none;padding:0}.lh{padding:14px 16px 10px;gap:8px}.lh h2{font-size:26px}.lf{gap:6px}.lf button{padding:0 4px;font-size:16px}#lb{padding:4px 16px 18px}}
+aside{inset:auto 10px 10px;width:auto;max-height:54%;padding:18px;gap:9px;transform:translateY(110%);font-size:16px}#tip{top:14px;bottom:auto;left:16px}#lab{width:auto;height:56%;max-height:none;padding:0}.lh{padding:14px 16px 10px;gap:8px}.lh h2{font-size:26px}.lf{gap:6px}.lf button{padding:0 4px;font-size:16px}#lb{padding:4px 16px 18px}.arm #lab{height:50%}.arm .lh{padding:8px 12px 8px 16px}.arm .lh h2{font-size:21px}#lw{padding:8px 12px 10px}.arm #lw{grid-template-columns:1fr auto 1fr}#aagain{grid-column:auto;order:0}#anext{order:1}#lb .st{font-size:20px}}
 @media(prefers-reduced-motion:reduce){aside{transition:none}}
 </style>
 </head>
@@ -54,7 +55,7 @@ aside{inset:auto 10px 10px;width:auto;max-height:54%;padding:18px;gap:9px;transf
 <nav id="cats" aria-label="Filtrar por tipo"></nav>
 <p id="tip">Arrastrá para girarla</p>
 <aside id="panel" aria-labelledby="name"><h2 id="name" tabindex="-1"></h2><p id="qty"></p><p id="desc"></p><p id="use"><b>Para probar</b><span id="idea"></span></p><button id="plus"></button><div class="ctl"><button id="prev">Anterior</button><button id="next">Siguiente</button><button id="close">Dejar en la mesa</button></div></aside>
-<aside id="lab" aria-labelledby="lname"><div class="lh"><div class="lt"><h2 id="lname" tabindex="-1">Proyectos</h2><button id="lx">Cerrar</button></div><div class="lf" id="lf"><select id="with" aria-label="Que use una pieza"><option value="">Con cualquier pieza</option></select></div></div><div id="lb" tabindex="-1"></div></aside>
+<aside id="lab" aria-labelledby="lname"><div class="lh"><div class="lt"><h2 id="lname" tabindex="-1">Proyectos</h2><button id="lx">Cerrar</button></div><div class="lf" id="lf"><select id="with" aria-label="Que use una pieza"><option value="">Con cualquier pieza</option></select></div></div><div id="lb" tabindex="-1"></div><div id="lw"><button id="aprev">Anterior</button><button id="anext">Siguiente</button><button id="aagain">Repetir</button></div></aside>
 <p id="load">Armando la mesa…</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -104,49 +105,49 @@ const PROY=[
 ["Luces del carro fantástico",1,[7,8],"Una luz que va y vuelve por una fila de LED.","Poné 8 LED en fila, cada uno con su resistencia.|Un ciclo prende el siguiente y apaga el anterior.|Al llegar al final, recorré la fila al revés."],
 ["Luz nocturna automática",1,[19,8,7],"Se prende sola cuando oscurece.","La fotorresistencia y una resistencia forman un divisor que la placa lee en A0.|El programa compara la lectura con un límite.|Si hay poca luz, prende el LED."],
 ["Regulador de brillo",1,[9,7,8],"Una perilla que sube y baja la luz.","La placa lee el potenciómetro: de 0 a 1023.|El programa convierte ese número a un valor de 0 a 255.|Un pin PWM ajusta el brillo del LED."],
-["Lámpara de colores",1,[25,9],"Elegís el color girando una perilla.","La placa lee la posición del potenciómetro.|El programa la traduce a una mezcla de rojo, verde y azul.|El módulo RGB muestra ese color."],
+["Lámpara de colores",1,[25,9,8,4],"Elegís el color girando una perilla.","La placa lee la posición del potenciómetro.|El programa la traduce a una mezcla de rojo, verde y azul.|El módulo RGB muestra ese color."],
 ["Dado electrónico",1,[23,12,8],"Lo sacudís y sale un número del 1 al 6.","El interruptor de inclinación detecta la sacudida.|El programa elige un número al azar.|El display lo muestra con sus segmentos."],
 ["Alarma de movimiento",1,[12,10],"Suena si alguien mueve una caja o un cajón.","Pegá el interruptor de inclinación al objeto.|El programa revisa si la bolita cambió de posición.|Si cambió, hace sonar el buzzer activo."],
-["Detector de fuego",1,[17,10,7,8],"Avisa con luz y sonido cuando ve una llama.","El sensor detecta la luz infrarroja del fuego.|El programa confirma la señal durante un momento.|Prende un LED rojo y el buzzer. Es para aprender, no reemplaza un detector real."],
-["Aviso de nivel de agua",1,[15,10,7,8],"Te avisa antes de que se rebalse un balde.","El sensor entrega un valor más alto cuanta más agua lo cubre.|El programa separa tres niveles: bajo, medio y lleno.|Cada nivel prende un LED, y el lleno también suena."],
-["Luz con aplausos",1,[16,7,8],"Aplaudís y se prende; aplaudís de nuevo y se apaga.","Ajustá la sensibilidad con el tornillo azul del sensor.|El programa detecta un sonido fuerte y espera un instante para no contarlo dos veces.|Cambia el estado del LED."],
+["Detector de fuego",1,[17,10,7,8,4],"Avisa con luz y sonido cuando ve una llama.","El sensor detecta la luz infrarroja del fuego.|El programa confirma la señal durante un momento.|Prende un LED rojo y el buzzer. Es para aprender, no reemplaza un detector real."],
+["Aviso de nivel de agua",1,[15,10,7,8,4],"Te avisa antes de que se rebalse un balde.","El sensor entrega un valor más alto cuanta más agua lo cubre.|El programa separa tres niveles: bajo, medio y lleno.|Cada nivel prende un LED, y el lleno también suena."],
+["Luz con aplausos",1,[16,7,8,4],"Aplaudís y se prende; aplaudís de nuevo y se apaga.","Ajustá la sensibilidad con el tornillo azul del sensor.|El programa detecta un sonido fuerte y espera un instante para no contarlo dos veces.|Cambia el estado del LED."],
 ["Caja de música",1,[10],"Toca melodías con el buzzer pasivo.","Escribí la canción como una lista de notas y duraciones.|La función tone() manda cada nota al buzzer pasivo.|Agregá silencios cortos para separarlas."],
 ["Theremin de luz",1,[19,8,10],"Un instrumento que se toca moviendo la mano en el aire.","La mano hace sombra sobre la fotorresistencia.|El programa convierte la luz en una frecuencia.|El buzzer pasivo cambia de tono al instante."],
 ["Mensajes en código Morse",1,[7,8,10],"Escribís una palabra y la placa la transmite.","Mandá el texto desde el Monitor Serie.|El programa busca los puntos y rayas de cada letra.|El LED y el buzzer los reproducen."],
 ["Barrera con perilla",1,[9,26],"Girás la perilla y el brazo del servo te sigue.","La placa lee el potenciómetro.|El programa lo convierte en un ángulo de 0 a 180 grados.|El servo se mueve hasta ese ángulo."],
 ["Contador binario",1,[11,7,8],"Ocho LED que cuentan en el idioma de las computadoras.","El 74HC595 recibe el número usando solo 3 pines.|Cada salida maneja un LED con su resistencia.|El programa suma uno y vuelve a enviar."],
 ["Semáforo con cuenta regresiva",2,[7,23,10,8],"Muestra cuántos segundos faltan para cruzar.","Partí del semáforo básico.|El display cuenta de 9 a 0 mientras dura la luz verde.|El buzzer pita cada segundo para avisar."],
-["Termómetro de colores",2,[18,8,25],"Azul si hace frío, verde si está bien, rojo si hace calor.","El termistor y una resistencia forman un divisor que la placa lee.|El programa calcula la temperatura aproximada.|El módulo RGB cambia de color según el rango."],
-["Mini estación del clima",2,[14,35,9],"Temperatura y humedad en una pantalla.","El DHT11 mide el aire cada dos segundos.|El programa revisa que la lectura sea válida.|La LCD muestra un dato en cada renglón."],
-["Reloj digital",2,[34,22,11,8],"Da la hora y no se atrasa al desenchufarlo.","El DS1302 guarda la hora con su pila.|El 74HC595 maneja los segmentos para ahorrar pines.|El programa prende los 4 dígitos por turnos, tan rápido que parecen fijos."],
-["Cronómetro",2,[22,11,29,8],"Arranca y para apretando el joystick.","Al presionar la palanca, el programa guarda el tiempo con millis().|El display se actualiza sin frenar la cuenta.|Otra presión lo detiene."],
+["Termómetro de colores",2,[18,8,25,4],"Azul si hace frío, verde si está bien, rojo si hace calor.","El termistor y una resistencia forman un divisor que la placa lee.|El programa calcula la temperatura aproximada.|El módulo RGB cambia de color según el rango."],
+["Mini estación del clima",2,[14,35,9,8,4],"Temperatura y humedad en una pantalla.","El DHT11 mide el aire cada dos segundos.|El programa revisa que la lectura sea válida.|La LCD muestra un dato en cada renglón."],
+["Reloj digital",2,[34,22,11,8,4],"Da la hora y no se atrasa al desenchufarlo.","El DS1302 guarda la hora con su pila.|El 74HC595 maneja los segmentos para ahorrar pines.|El programa prende los 4 dígitos por turnos, tan rápido que parecen fijos."],
+["Cronómetro",2,[22,11,29,8,4],"Arranca y para apretando el joystick.","Al presionar la palanca, el programa guarda el tiempo con millis().|El display se actualiza sin frenar la cuenta.|Otra presión lo detiene."],
 ["Luces a control remoto",2,[20,21,7,8],"Cada botón del control maneja un LED.","Primero leé el código de cada botón en el Monitor Serie.|Asigná un código a cada LED.|Al recibirlo, el programa prende o apaga esa luz."],
 ["Barrera de parqueadero",2,[20,21,26],"Subís y bajás la barrera desde lejos.","El receptor lee el botón del control remoto.|El servo levanta el brazo a 90 grados.|A los pocos segundos lo baja solo."],
-["Persiana automática",2,[19,27,28,8],"Se abre con el sol y se cierra de noche.","La fotorresistencia mide la luz.|El programa decide si hay que abrir o cerrar y recuerda la posición.|El motor paso a paso da la cantidad exacta de vueltas en una maqueta."],
-["Medidor de ruido",2,[16,7,8],"Una barra de luces que sube con el volumen.","Usá la salida analógica del sensor de sonido.|El programa busca el pico de cada instante.|Prende más LED cuanto más fuerte es: verdes, amarillos y rojos."],
-["Juego de reflejos",2,[7,29,10,8],"Mide cuánto tardás en reaccionar.","El LED se prende después de un tiempo al azar.|Apretás el joystick lo más rápido que puedas.|El programa calcula los milisegundos y los muestra en el Monitor Serie."],
-["Piano de 16 teclas",2,[13,10],"Cada tecla del teclado toca una nota.","El teclado se lee por filas y columnas.|Cada tecla tiene asignada una nota.|El buzzer pasivo suena mientras la mantenés apretada."],
-["Simón dice",2,[13,7,10,8],"Repetí la secuencia de luces, cada vez más larga.","El programa agrega un paso al azar y lo muestra con LED y sonidos.|El jugador la repite con cuatro teclas.|Si se equivoca, suena el final y empieza de nuevo."],
-["Cartel luminoso",2,[24,11,8],"Dibujos y letras que se mueven en la matriz.","Dibujá cada figura como 8 filas de unos y ceros.|El 74HC595 maneja las columnas y la placa las filas, con resistencias.|El programa recorre las filas muy rápido para formar la imagen."],
-["Calculadora",2,[13,35,9],"Suma, resta, multiplica y divide.","Usá 10 teclas para números y 6 para operaciones.|El programa guarda los dos números y la operación.|La LCD muestra la cuenta y el resultado."],
-["Temporizador de cocina",2,[13,35,10,9],"Marcás los minutos y te avisa al terminar.","Escribí el tiempo con el teclado.|La LCD muestra la cuenta regresiva.|Al llegar a cero, suena el buzzer hasta que toques una tecla."],
-["Lector de tarjetas",2,[31,32,33,35,9],"Muestra el número único de cada tarjeta.","Acercá la tarjeta o el llavero al lector.|El programa lee su número y lo compara con los conocidos.|La LCD muestra a quién pertenece."],
-["Apuntador con joystick",2,[29,26],"Dirigís el servo con la palanca.","La placa lee cuánto se inclina el joystick.|El programa suma o resta grados de a poco.|El servo se queda donde lo dejaste al soltar."],
+["Persiana automática",2,[19,27,28,8,4],"Se abre con el sol y se cierra de noche.","La fotorresistencia mide la luz.|El programa decide si hay que abrir o cerrar y recuerda la posición.|El motor paso a paso da la cantidad exacta de vueltas en una maqueta."],
+["Medidor de ruido",2,[16,7,8,4],"Una barra de luces que sube con el volumen.","Usá la salida analógica del sensor de sonido.|El programa busca el pico de cada instante.|Prende más LED cuanto más fuerte es: verdes, amarillos y rojos."],
+["Juego de reflejos",2,[7,29,10,8,4],"Mide cuánto tardás en reaccionar.","El LED se prende después de un tiempo al azar.|Apretás el joystick lo más rápido que puedas.|El programa calcula los milisegundos y los muestra en el Monitor Serie."],
+["Piano de 16 teclas",2,[13,10,4],"Cada tecla del teclado toca una nota.","El teclado se lee por filas y columnas.|Cada tecla tiene asignada una nota.|El buzzer pasivo suena mientras la mantenés apretada."],
+["Simón dice",2,[13,7,10,8,4],"Repetí la secuencia de luces, cada vez más larga.","El programa agrega un paso al azar y lo muestra con LED y sonidos.|El jugador la repite con cuatro teclas.|Si se equivoca, suena el final y empieza de nuevo."],
+["Cartel luminoso",2,[24,11,8,4],"Dibujos y letras que se mueven en la matriz.","Dibujá cada figura como 8 filas de unos y ceros.|El 74HC595 maneja las columnas y la placa las filas, con resistencias.|El programa recorre las filas muy rápido para formar la imagen."],
+["Calculadora",2,[13,35,9,8,4],"Suma, resta, multiplica y divide.","Usá 10 teclas para números y 6 para operaciones.|El programa guarda los dos números y la operación.|La LCD muestra la cuenta y el resultado."],
+["Temporizador de cocina",2,[13,35,10,9,8,4],"Marcás los minutos y te avisa al terminar.","Escribí el tiempo con el teclado.|La LCD muestra la cuenta regresiva.|Al llegar a cero, suena el buzzer hasta que toques una tecla."],
+["Lector de tarjetas",2,[31,32,33,35,9,8,4],"Muestra el número único de cada tarjeta.","Acercá la tarjeta o el llavero al lector.|El programa lee su número y lo compara con los conocidos.|La LCD muestra a quién pertenece."],
+["Apuntador con joystick",2,[29,26,4],"Dirigís el servo con la palanca.","La placa lee cuánto se inclina el joystick.|El programa suma o resta grados de a poco.|El servo se queda donde lo dejaste al soltar."],
 ["Seguidor de luz",2,[19,26,8],"Gira solo hacia donde hay más luz, como un girasol.","Poné dos fotorresistencias separadas sobre el brazo del servo.|El programa compara cuál recibe más luz.|El servo gira hacia ese lado hasta igualarlas."],
-["Base giratoria para fotos",2,[27,28,29],"Hace girar un objeto a la velocidad que elijas.","El joystick define la dirección y la velocidad.|El ULN2003 le da corriente al motor.|El motor gira en pasos parejos. Usá objetos livianos."],
-["Reloj de aguja",2,[34,27,28],"Un segundero de verdad movido por el motor.","El DS1302 entrega la hora exacta.|El programa calcula cuántos pasos corresponden.|El motor mueve la aguja y corrige los restos para no atrasarse."],
-["Despertador",3,[34,22,11,10,29,8],"Un reloj con alarma que se ajusta con la palanca.","Partí del reloj digital.|El joystick cambia la hora de la alarma.|Cuando coinciden, suena hasta que aprietes la palanca."],
-["Cerradura con clave",3,[13,26,35,10,9],"Solo se abre con el código correcto.","Escribís la clave y la LCD muestra asteriscos.|El programa la compara con la guardada.|Si es correcta, el servo mueve el pasador; si falla tres veces, suena la alarma."],
-["Cerradura con tarjeta",3,[31,32,33,26,10,7,8],"Abrís con el llavero, como en un hotel.","Guardá el número del llavero autorizado.|Al acercarlo, se prende el LED verde y el servo abre.|Una tarjeta desconocida prende el rojo y suena."],
-["Caja fuerte de doble seguridad",3,[31,32,33,13,26,10],"Pide la tarjeta y después la clave.","El programa espera primero una tarjeta válida.|Recién entonces acepta la clave, con un límite de tiempo.|Si las dos son correctas, el servo abre."],
-["Control de asistencia",3,[31,32,33,34,35,9],"Registra quién llegó y a qué hora.","Cada persona tiene su tarjeta o llavero.|El programa une el número leído con la hora del DS1302.|La LCD saluda y el registro sale por el Monitor Serie."],
-["Culebrita",3,[24,11,29,8],"El juego clásico en la matriz de 8x8.","El joystick cambia la dirección.|El programa guarda el cuerpo como una lista de puntos y revisa los choques.|La matriz redibuja todo en cada movimiento."],
-["Pong de un jugador",3,[24,11,9,8],"Que no se te escape la pelota.","El potenciómetro mueve la paleta.|El programa calcula los rebotes en paredes y paleta.|La velocidad sube con cada acierto."],
-["Comedero para mascotas",3,[34,26,35,9],"Suelta comida a la hora programada.","El DS1302 lleva la hora.|A la hora elegida, el servo abre una compuerta unos segundos.|La LCD muestra cuándo toca la próxima comida."],
-["Termostato",3,[14,30,35,10,9],"Prende un aparato cuando hace demasiado calor.","El DHT11 mide la temperatura.|El programa usa un límite para prender y otro para apagar, así el relé no salta todo el tiempo.|La LCD muestra la lectura y el estado."],
-["Central de alarma",3,[17,15,12,16,35,10,9],"Vigila fuego, agua, movimiento y ruido a la vez.","El programa revisa los cuatro sensores por turnos.|Si uno se activa, la LCD dice cuál fue.|El buzzer usa un sonido distinto para cada peligro."],
-["Casa inteligente en maqueta",3,[14,19,20,21,30,35,9,8],"Clima, luz automática y control remoto en un solo proyecto.","La LCD muestra temperatura y humedad.|El relé prende una luz de bajo voltaje cuando oscurece.|El control remoto permite pasar a modo manual."],
-["Ascensor en maqueta",3,[27,28,20,21,23,8],"Elegís el piso y el motor lleva la cabina.","El control remoto manda el número de piso.|El programa calcula los pasos entre pisos y el motor enrolla un hilo.|El display muestra el piso actual."]
+["Base giratoria para fotos",2,[27,28,29,4],"Hace girar un objeto a la velocidad que elijas.","El joystick define la dirección y la velocidad.|El ULN2003 le da corriente al motor.|El motor gira en pasos parejos. Usá objetos livianos."],
+["Reloj de aguja",2,[34,27,28,4],"Un segundero de verdad movido por el motor.","El DS1302 entrega la hora exacta.|El programa calcula cuántos pasos corresponden.|El motor mueve la aguja y corrige los restos para no atrasarse."],
+["Despertador",3,[34,22,11,10,29,8,4],"Un reloj con alarma que se ajusta con la palanca.","Partí del reloj digital.|El joystick cambia la hora de la alarma.|Cuando coinciden, suena hasta que aprietes la palanca."],
+["Cerradura con clave",3,[13,26,35,10,9,8,4],"Solo se abre con el código correcto.","Escribís la clave y la LCD muestra asteriscos.|El programa la compara con la guardada.|Si es correcta, el servo mueve el pasador; si falla tres veces, suena la alarma."],
+["Cerradura con tarjeta",3,[31,32,33,26,10,7,8,4],"Abrís con el llavero, como en un hotel.","Guardá el número del llavero autorizado.|Al acercarlo, se prende el LED verde y el servo abre.|Una tarjeta desconocida prende el rojo y suena."],
+["Caja fuerte de doble seguridad",3,[31,32,33,13,26,10,4],"Pide la tarjeta y después la clave.","El programa espera primero una tarjeta válida.|Recién entonces acepta la clave, con un límite de tiempo.|Si las dos son correctas, el servo abre."],
+["Control de asistencia",3,[31,32,33,34,35,9,8,4],"Registra quién llegó y a qué hora.","Cada persona tiene su tarjeta o llavero.|El programa une el número leído con la hora del DS1302.|La LCD saluda y el registro sale por el Monitor Serie."],
+["Culebrita",3,[24,11,29,8,4],"El juego clásico en la matriz de 8x8.","El joystick cambia la dirección.|El programa guarda el cuerpo como una lista de puntos y revisa los choques.|La matriz redibuja todo en cada movimiento."],
+["Pong de un jugador",3,[24,11,9,8,4],"Que no se te escape la pelota.","El potenciómetro mueve la paleta.|El programa calcula los rebotes en paredes y paleta.|La velocidad sube con cada acierto."],
+["Comedero para mascotas",3,[34,26,35,9,8,4],"Suelta comida a la hora programada.","El DS1302 lleva la hora.|A la hora elegida, el servo abre una compuerta unos segundos.|La LCD muestra cuándo toca la próxima comida."],
+["Termostato",3,[14,30,35,10,9,8,4],"Prende un aparato cuando hace demasiado calor.","El DHT11 mide la temperatura.|El programa usa un límite para prender y otro para apagar, así el relé no salta todo el tiempo.|La LCD muestra la lectura y el estado."],
+["Central de alarma",3,[17,15,12,16,35,10,9,8,4],"Vigila fuego, agua, movimiento y ruido a la vez.","El programa revisa los cuatro sensores por turnos.|Si uno se activa, la LCD dice cuál fue.|El buzzer usa un sonido distinto para cada peligro."],
+["Casa inteligente en maqueta",3,[14,19,20,21,30,35,9,8,4],"Clima, luz automática y control remoto en un solo proyecto.","La LCD muestra temperatura y humedad.|El relé prende una luz de bajo voltaje cuando oscurece.|El control remoto permite pasar a modo manual."],
+["Ascensor en maqueta",3,[27,28,20,21,23,8,4],"Elegís el piso y el motor lleva la cabina.","El control remoto manda el número de piso.|El programa calcula los pasos entre pisos y el motor enrolla un hilo.|El display muestra el piso actual."]
 ];
 const BASE=[0,1,2,3],NIVEL=['','Fácil','Intermedio','Avanzado'];
 const BIB={14:'DHT sensor library',20:'IRremote',31:'MFRC522',13:'Keypad',35:'LiquidCrystal',26:'Servo',27:'Stepper',34:'Rtc by Makuna'};
@@ -365,6 +366,165 @@ p=>{ // LCD
 ];
 function times2(n,f){return Array.from({length:n},(_,i)=>f(i))}
 
+/* ---------- paso a paso ----------
+   ARM: qué se conecta en cada proyecto y a qué pin, en el orden de PROY.
+   planArm() es puro cálculo: ubica piezas y cables hueco por hueco y arma los textos. */
+const ARM=['led:r13,y12,g11','led:y2,y3,r4,r5,r6,r7,y8,y9','ldr:A0 led:y9','pot:A0 led:g9','pot:A0 rgb:9,10,11','seg1:2,3,4,5,6,7,8 tilt:10','tilt:2 buzA:8','flame:2 led:r13 buzA:8','water:A0 led:g11,y12,r13 buzA:8','sound:-,2 led:y13','buzP:8','ldr:A0 buzP:8','led:y13 buzP:8','pot:A0 servo:9','sr:11,12,8 qled:r,r,r,r,g,g,g,g',
+'led:r13,y12,g11 seg1:2,3,4,5,6,7,8 buzA:9','ntc:A0 rgb:9,10,11','lcd:12,11,5,4,3,2 dht:7','rtc:6,7,9 sr:11,12,8 seg4:2,3,4,5','sr:11,12,8 seg4:2,3,4,5 joy:-,-,9','ir:11 led:r5,y6,g7','ir:11 servo:9','ldr:A0 step:8,9,10,11','sound:A0,- led:g2,g3,y4,y5,r6,r7','led:g13 joy:-,-,2 buzA:8','key:9,8,7,6,5,4,3,2 buzP:10','key:9,8,7,6,5,4,3,2 led:r10,y11,g12,r13 buzP:A0','sr:11,12,10 mat:2,3,4,5,6,7,8,9','lcd:12,11,5,4,3,2 key:9,8,7,6,A0,A1,A2,A3','lcd:12,11,5,4,3,2 key:9,8,7,6,A0,A1,A2,A3 buzA:10','rfid:10,13,11,12,9 lcd:7,6,5,4,3,2','joy:A0,-,- servo:9','ldr:A0 ldr:A1 servo:9','joy:A0,-,2 step:8,9,10,11','rtc:5,6,7 step:8,9,10,11',
+'rtc:6,7,9 sr:11,12,8 seg4:2,3,4,5 joy:A0,A1,A2 buzA:10','lcd:12,11,5,4,3,2 key:9,8,7,6,A0,A1,A2,A3 servo:10 buzA:13','rfid:10,13,11,12,9 led:g5,r6 buzA:4 servo:3','rfid:10,13,11,12,9 key:2,3,4,5,6,7,8,A0 buzA:A2 servo:A1','rfid:10,13,11,12,9 rtc:A0,A1,A2 lcd:7,6,5,4,3,2','sr:11,12,10 mat:2,3,4,5,6,7,8,9 joy:A0,A1,-','sr:11,12,10 mat:2,3,4,5,6,7,8,9 pot:A0','rtc:6,7,8 lcd:12,11,5,4,3,2 servo:9','dht:7 lcd:12,11,5,4,3,2 buzA:9 relay:8','flame:7 water:A0 sound:-,9 tilt:8 lcd:12,11,5,4,3,2 buzP:10','dht:7 ldr:A0 ir:8 lcd:12,11,5,4,3,2 relay:9','ir:12 seg1:2,3,4,5,6,7,13 step:8,9,10,11'];
+const planArm=str=>{
+  const RY=[87.25,98.75,110.25,121.75,133.25,170.25,181.75,193.25,204.75,216.25],RL={'B+':45.25,'B-':59.25,'F+':237.25,'F-':251.25};
+  const toks=str.split(' ').map(t=>{const [k,a]=t.split(':');return [k,a.split(',')]});
+  const hx=c=>(48.25+15*c)/100-4,seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+  const CW=['#f7d22b','#2fa84f','#2f74e0','#8446c8','#f5f5f2','#8a5a32'],RED='#e2332c',BLK='#24262b',ORA='#f28a1c';
+  const has=k=>toks.some(t=>t[0]===k),lcd=has('lcd');
+  const run=start=>{
+    const used=new Set(),units=[],wires=[],res=[],steps=[],pw={};let cur=start,end=start,ci=0;
+    const step=(t,d)=>{steps.push({t,d})},st=()=>steps.length-1;
+    const take=id=>{if(used.has(id))throw Error('hueco repetido '+id);used.add(id)};
+    const H=(c,r)=>{take(c+':'+r);return {p:[hx(c),.62,RY[r]/100-1.5],d:[0,1,0],n:`col${c}${r<5?'B':'F'}`,s:`columna ${c+1}, fila ${'abcdefghij'[r]}`}};
+    const F=c=>H(c,[9,8,7,5].find(r=>!used.has(c+':'+r))),B=c=>H(c,[0,1,2,4].find(r=>!used.has(c+':'+r)));
+    const block=(c,n,rs)=>{for(let i=0;i<n;i++)for(const r of rs)used.add(c+i+':'+r)};
+    const railAt=(k,c)=>{take(c+':'+k);pw[k]=1;return {p:[hx(c),.62,RL[k]/100-1.5],d:[0,1,0],n:'rail'+k,s:`línea ${k[1]==='+'?'roja (+)':'azul (−)'} de ${k[0]==='F'?'adelante':'atrás'}`}};
+    const rail=(k,x)=>{let b=-1,m=1e9;for(let c=0;c<48;c++)if(c%6!=5&&!used.has(c+':'+k)&&Math.abs(hx(c)-x)<m){m=Math.abs(hx(c)-x);b=c}return railAt(k,b)};
+    const cols=(n,ok=()=>true)=>{while(!ok(cur))cur++;const c=cur;cur+=n;end=cur;if(end>48)throw Error('no entra');return c};
+    const rl=c=>c%6!=5&&!Object.keys(RL).some(k=>used.has(c+':'+k));
+    /* placa */
+    const UX=lcd?1.6:.4,US=.8,UZ=4,uno=n=>{n=String(n);take('uno'+n);let x,y=70;const D=['','','','G','13','12','11','10','9','8'].indexOf(n),A=['7','6','5','4','3','2','1','0'].indexOf(n);
+      if(D>0)x=208+18*D;else if(A>=0)x=400+18*A;else{y=424;x=n[0]==='A'?432+18*n[1]:260+18*{'3.3V':3,'5V':4,GND:5}[n]}
+      return {p:[UX+US*(x/100-3),.664,UZ+US*(y/100-2.5)],d:[0,1,0],n:'uno'+n,s:/^\d+$/.test(n)?'pin '+n:n==='3.3V'||n==='5V'||n==='GND'?n+' de la placa':'pin '+n}};
+    const unit=(k,p,o={})=>{const u={k,p,st:st(),...o};units.push(u);return u};
+    const mini=(k,c,y,o={})=>unit(k,[hx(c),.62,y/100-1.5],{mini:1,...o});
+    const wire=(a,b,c)=>wires.push({a,b,c:c||CW[ci++%6],st:st()});
+    const pow=(sg,e)=>wire(e,rail((e.p[2]<-.02?'B':'F')+sg,e.p[0]),sg==='+'?RED:BLK);
+    const R=(c,v)=>{const f=H(c,6),b=H(c,3);res.push([f.n,b.n,v]);mini('res',c,RY[6],{v})};
+    /* módulos sueltos alrededor de la protoboard */
+    const side={b:[],l:[],r:[]},DIM={rgb:[25,2,2,.75],dht:[14,2,3,.65],key:[13,3,3,.8],uln:[28,3,3,.7],motor:[27,3,3,.7],rfid:[31,3,4,.7],servo:[26,3,3,.65],mat:[24,3,3,.65],sound:[16,3,2,.7],flame:[17,3,2,.7],water:[15,2,3,.65],joy:[29,3,3,.7],rtc:[34,3,2,.75],relay:[30,3,2,.75]};
+    const WH={rgb:'b',dht:'b',key:'b',step:'b',rfid:'b',servo:'b',mat:'b',sound:'l',flame:'l',water:'l',joy:'r',rtc:'r',relay:'r'};
+    toks.forEach(([k])=>{if(WH[k])side[WH[k]].push(...(k==='step'?['uln','motor']:[k]))});
+    const pos={},gap=.35;{const W=side.b.reduce((a,k)=>a+DIM[k][1]*DIM[k][3]+gap,-gap);let x=-W/2;side.b.forEach(k=>{const [,w,h,s]=DIM[k];pos[k]=[x+w*s/2,-2.1-h*s/2];x+=w*s+gap});
+      for(const q of 'lr'){let z=1.45;side[q].forEach(k=>{const [,w,h,s]=DIM[k];pos[k]=[(q==='l'?-1:1)*(4.45+w*s/2),z-h*s/2];z-=h*s+.3})}}
+    const mod=k=>{const [i,w,h,s]=DIM[k],[x,z]=pos[k],q=side.l.includes(k)?[-1.2,0]:side.r.includes(k)?[1.2,0]:[0,-1.4];unit('mod',[x,0,z],{i,s,w:w*s,h:h*s,out:q});
+      return (px,py,name,d=q[0]?[-Math.sign(q[0]),0,0]:[0,0,1],pz=29.5)=>({p:[x+s*(px/100-w/2),s*pz/100,z+s*(py/100-h/2)],d,n:k+'.'+name,s:name})};
+    const pins=(ns,f)=>Object.fromEntries(ns.map((n,i)=>[n,f(i,n)]));
+    const OHM={220:'220 Ω (rojo, rojo, marrón)',1000:'1 kΩ (marrón, negro, rojo)',10000:'10 kΩ (marrón, negro, naranja)'};
+    const LC={r:'rojo',y:'amarillo',g:'verde'},plur=(n,a,b)=>n===1?a:b;
+    /* base y energía */
+    step('Juntá la base','Poné la protoboard y la placa una al lado de la otra. Dejá el cable USB desconectado hasta el último paso.');
+    unit('mod',[0,0,0],{i:2,s:1,w:8,h:3,out:[0,-.9]});unit('mod',[UX,0,UZ],{i:0,s:US,w:6*US,h:5*US,out:[0,1.1]});
+    step('Llevá la energía a la protoboard','');
+    const C={
+      led:a=>{const n=a.length;step(plur(n,'Poné el LED y su resistencia','Poné los LED y sus resistencias'),`${n===1?'La':'Cada'} resistencia es de ${OHM[220]} y cruza el canal del medio. La pata larga del LED va en la fila a, y la corta en la línea azul.`);const cs=a.map(()=>cols(3,rl));
+        cs.forEach(c=>R(c,220));a.forEach((x,i)=>{const e=H(cs[i],0),f=railAt('B-',cs[i]);res.push([e.n,f.n,'led']);mini('led',cs[i],RY[0],{v:x[0],i,n})});
+        step(plur(n,'Conectá el LED a la placa','Conectá los LED a la placa'),plur(n,`Un cable lleva la señal hasta la resistencia del LED ${LC[a[0][0]]}.`,`Un cable por LED, hasta su resistencia. De izquierda a derecha: ${a.map(x=>LC[x[0]]).join(', ')}.`));a.forEach((x,i)=>wire(uno(x.slice(1)),F(cs[i])))},
+      div:(k,a,t,d)=>{const c=cols(3,rl);step(t,d);const e=H(c,9),f=railAt('F+',c);res.push([e.n,f.n,k]);mini(k,c,RY[9]);R(c,10000);pow('-',B(c));wire(uno(a[0]),F(c))},
+      ldr:a=>C.div('ldr',a,'Armá el divisor con la fotorresistencia',`La fotorresistencia va de la línea roja a la fila j. La resistencia de ${OHM[10000]} cruza el canal y termina en la línea azul. No importa de qué lado pongas cada pata.`),
+      ntc:a=>C.div('ntc',a,'Armá el divisor con el termistor',`El termistor va de la línea roja a la fila j. La resistencia de ${OHM[10000]} cruza el canal y termina en la línea azul. No importa de qué lado pongas cada pata.`),
+      pot:a=>{const c=potAt();step('Poné el potenciómetro','Cada pata va en una columna distinta. Las de los costados llevan la energía y la del medio manda la lectura.');placePot(c);pow('+',F(c));pow('-',F(c+4));wire(uno(a[0]),F(c+2))},
+      buz:(a,act)=>{const c=cols(5);step(`Poné el buzzer ${act?'activo':'pasivo'}`,`${act?'El activo es el que pita solo con darle corriente.':'El pasivo es el que puede tocar notas.'} La pata + va del lado de la señal y la otra a la línea azul.`);const e=H(c,6),f=H(c+3,6);res.push([e.n,f.n,'buz']);block(c,4,[5,6,7,8]);mini('buz',c,RY[6],{v:act});wire(uno(a[0]),F(c));pow('-',F(c+3))},
+      buzA:a=>C.buz(a,1),buzP:a=>C.buz(a,0),
+      tilt:a=>{const c=cols(3,rl);step('Poné el interruptor de inclinación','Una pata va en la fila j y la otra en la línea azul. En el programa, usá ese pin como INPUT_PULLUP.');const e=H(c,9),f=railAt('F-',c);res.push([e.n,f.n,'tilt']);mini('tilt',c,RY[9]);wire(uno(a[0]),F(c))},
+      ir:a=>{const c=cols(5);step('Poné el receptor infrarrojo','Con la parte abultada mirando hacia vos, las patas suelen ser, de izquierda a derecha: señal, GND y 5V.');[0,1,2].forEach(i=>H(c+i,6));block(c,3,[5]);mini('ir',c,RY[6]);wire(uno(a[0]),F(c));pow('-',F(c+1));pow('+',F(c+2))},
+      rgb:a=>{const c0=cols(4);step('Acercá el módulo RGB',`Sumá tres resistencias de ${OHM[220]}, una por color, para cuidar el LED.`);[0,1,2].forEach(i=>R(c0+i,220));const m=mod('rgb'),P=pins(['R','G','B','−'],(i,n)=>m(64+24*i,190,n));
+        step('Conectá el módulo RGB','Cada color pasa por su resistencia antes de llegar al módulo.');['R','G','B'].forEach((n,i)=>{const q=[RED,'#2fa84f','#2f74e0'][i];wire(uno(a[i]),F(c0+i),q);wire(B(c0+i),P[n],q)});pow('-',P['−'])},
+      simple:(k,t,d,P,sig)=>{step(t,d);const m=mod(k),q=P(m);for(const [n,s] of sig){if(s==='-')continue;s==='+'||s==='−'?pow(s==='+'?'+':'-',q[n]):wire(uno(s),q[n],s==='3.3V'?ORA:0)}},
+      dht:a=>C.simple('dht','Conectá el sensor DHT11','Guiate por lo que dice impreso junto a cada pin: S u OUT es la señal.',m=>pins(['S','+','−'],(i,n)=>m(76+24*i,272,n)),[['+','+'],['−','−'],['S',a[0]]]),
+      water:a=>C.simple('water','Conectá el sensor de nivel de agua','Solo se mojan las pistas de metal. Los pines y los cables quedan siempre secos.',m=>pins(['S','+','−'],(i,n)=>m(76+24*i,22,n,[0,0,-1])),[['+','+'],['−','−'],['S',a[0]]]),
+      sound:a=>C.simple('sound','Conectá el sensor de sonido',a[0]==='-'?'Usá la salida digital, D0. El tornillo azul ajusta desde qué volumen avisa.':'Usá la salida analógica, A0, que mide cuánto ruido hay.',m=>pins(['salida A0','G','+','salida D0'],(i,n)=>m(288,136-24*i,n)),[['+','+'],['G','−'],['salida A0',a[0]],['salida D0',a[1]]]),
+      flame:a=>C.simple('flame','Conectá el sensor de llama','La punta negra es la que ve el fuego: dejala mirando hacia afuera.',m=>pins(['+','G','salida D0'],(i,n)=>m(290,124-24*i,n)),[['+','+'],['G','−'],['salida D0',a[0]]]),
+      joy:a=>C.simple('joy','Conectá el joystick',(a[0]==='-'?'':a[1]==='-'?'VRx informa el movimiento hacia los costados. ':'VRx y VRy informan el movimiento. ')+(a[2]==='-'?'Los pines que no figuran acá quedan libres.':'SW es el botón que se activa al presionar la palanca: en el programa, usalo como INPUT_PULLUP.'),m=>pins(['GND','+5V','VRx','VRy','SW'],(i,n)=>m(4,100+24*i,n)),[['+5V','+'],['GND','−'],['VRx',a[0]],['VRy',a[1]],['SW',a[2]]]),
+      rtc:a=>C.simple('rtc','Conectá el reloj DS1302','Revisá que tenga la pila puesta: es la que guarda la hora.',m=>pins(['VCC','GND','CLK','DAT','RST'],(i,n)=>m(6,52+24*i,n)),[['VCC','+'],['GND','−'],['CLK',a[0]],['DAT',a[1]],['RST',a[2]]]),
+      relay:a=>C.simple('relay','Conectá el relé','Por ahora va solo el lado de los pines. En los tornillos usá únicamente cargas de bajo voltaje.',m=>pins(['VCC','GND','IN'],(i,n)=>m(4,76+24*i,n)),[['VCC','+'],['GND','−'],['IN',a[0]]]),
+      servo:a=>C.simple('servo','Conectá el servo','Los colores de su cable dicen todo: rojo es 5V, marrón es GND y naranja es la señal.',m=>pins(['cable marrón','cable rojo','cable naranja'],(i,n)=>m(156+12*i,286,n,[0,0,1],10)),[['cable rojo','+'],['cable marrón','−'],['cable naranja',a[0]]]),
+      key:a=>{step('Acercá el teclado','Tiene 8 pines: cuatro para las filas y cuatro para las columnas.');const m=mod('key'),N=['fila 1','fila 2','fila 3','fila 4','columna 1','columna 2','columna 3','columna 4'],P=pins(N,(i,n)=>m(66+24*i,290,n));step('Conectá el teclado','Los 8 cables van directo a la placa. El teclado no necesita 5V ni GND.');N.forEach((n,i)=>{P[n].s+=' del teclado';wire(uno(a[i]),P[n])})},
+      rfid:a=>{step('Acercá el lector RFID','Trabaja con 3,3 V. Si lo conectás a 5V se puede quemar.');const m=mod('rfid'),P=pins(['SDA','SCK','MOSI','MISO','IRQ','GND','RST','3.3V'],(i,n)=>m(66+24*i,396,n));step('Conectá el lector RFID','El pin IRQ queda libre. Mirá dos veces el cable de 3.3V antes de seguir.');wire(uno('3.3V'),P['3.3V'],ORA);pow('-',P.GND);['SDA','SCK','MOSI','MISO','RST'].forEach((n,i)=>wire(uno(a[i]),P[n]))},
+      step:a=>{step('Uní el motor con su controlador','El conector blanco del motor entra de una sola manera en el módulo ULN2003.');const m=mod('uln'),q=mod('motor');['#e2332c','#f28a1c','#f7d22b','#ee6fa8','#2f74e0'].forEach((c,i)=>{const n='cable '+(i+1);wires.push({a:q(200+9*i,286,n,[0,0,1],14),b:m(230,118+15*i,'motor '+(i+1),[0,1,0],72),c,st:st(),own:1})});
+        const I=['IN1','IN2','IN3','IN4'],P=pins(I,(i,n)=>m(78+24*i,290,n)),V=pins(['−','+'],(i,n)=>m(204+24*i,290,n));step('Conectá el controlador ULN2003','La energía del motor sale de la protoboard, no de un pin de la placa.');pow('+',V['+']);pow('-',V['−']);I.forEach((n,i)=>wire(uno(a[i]),P[n]))},
+      lcd:a=>{const c=potAt(),r=cols(2);step('Poné la pantalla LCD y su potenciómetro',`El potenciómetro ajusta el contraste. La resistencia de ${OHM[220]} protege la luz de fondo. Si tu pantalla vino sin pines, hay que soldárselos antes.`);const s=.8,X=UX-6*US/2-.9-2.5*s,Z=2.05+1.5*s;unit('mod',[X,0,Z],{i:35,s,w:5*s,h:3*s,out:[-.7,.9]});placePot(c);R(r,220);
+        const N=['VSS','VDD','V0','RS','RW','E','D0','D1','D2','D3','D4','D5','D6','D7','A','K'],P=pins(N,(i,n)=>({p:[X+s*((86+20*i)/100-2.5),s*.2,Z+s*(.52-1.5)],d:[0,1,0],n:'lcd.'+n,s:`${n} (pin ${i+1}) de la LCD`}));
+        step('Dale energía a la pantalla','Son los pines de los extremos. El del medio del potenciómetro va a V0.');pow('+',F(c));pow('-',F(c+4));wire(F(c+2),P.V0);pow('-',P.VSS);pow('+',P.VDD);pow('-',P.RW);pow('+',B(r));wire(F(r),P.A,RED);pow('-',P.K);
+        step('Conectá los datos de la pantalla','Los pines D0 a D3 quedan libres: con cuatro cables de datos alcanza.');['RS','E','D4','D5','D6','D7'].forEach((n,i)=>wire(uno(a[i]),P[n]))},
+      sr:a=>{const c=cols(9);sr=c;step('Poné el 74HC595','Va cruzado sobre el canal del medio, con la muesca hacia la izquierda.');seq(8,i=>{H(c+i,6);H(c+i,3)});block(c,8,[4,5]);mini('sr',c,RY[6]);
+        step('Conectá el 74HC595','La placa le manda los datos con solo tres cables: DS, SHCP y STCP.');const N=(e,n)=>(e.s=`${n}: ${e.s}`,e);pow('-',N(F(c+7),'GND'));pow('+',N(B(c),'VCC'));pow('-',N(B(c+3),'OE'));pow('+',N(B(c+6),'MR'));wire(uno(a[0]),N(B(c+2),'DS'));wire(uno(a[1]),N(B(c+5),'SHCP'));wire(uno(a[2]),N(B(c+4),'STCP'))},
+      Q:i=>{const e=i?F(sr+i-1):B(sr+1);e.s=`Q${i}: ${e.s}`;return e},
+      qled:a=>{const cs=a.map(()=>cols(3,rl));step('Poné los 8 LED y sus resistencias',`Cada resistencia es de ${OHM[220]} y cruza el canal. La pata larga del LED va en la fila a, y la corta en la línea azul.`);cs.forEach(c=>R(c,220));a.forEach((x,i)=>{const e=H(cs[i],0),f=railAt('B-',cs[i]);res.push([e.n,f.n,'led']);mini('led',cs[i],RY[0],{v:x,i,n:8,bin:1})});
+        step('Uní el chip con los LED','Cada salida del 74HC595, de Q0 a Q7, prende un LED.');cs.forEach((c,i)=>wire(C.Q(i),F(c)))},
+      segR:(n,v,t,src)=>{const c=cols(n+1);step(`Poné las ${n} resistencias`,`Son de ${OHM[v]}. Van una al lado de la otra, cruzando el canal.`);seq(n,i=>R(c+i,v));step(t[0],t[1]);seq(n,i=>wire(src(i),F(c+i)));return c},
+      seg1:a=>{const c=cols(6);step('Poné el display de un dígito','Va cruzado sobre el canal, con el punto decimal abajo a la derecha. Este armado es para un display de cátodo común.');seq(5,i=>{H(c+i,2);H(c+i,7)});block(c,5,[3,4,5,6]);mini('seg1',c,RY[7]);
+        const r=C.segR(7,220,['Conectá las resistencias a la placa','Cada cable maneja un segmento, de la a a la g.'],i=>uno(a[i]));step('Uní las resistencias con el display','Cada resistencia va a la pata de su segmento. La pata del medio de adelante va a GND.');const S={a:[3,0],b:[4,0],c:[3,1],d:[1,1],e:[0,1],f:[1,0],g:[0,0]};[...'abcdefg'].forEach((s,i)=>{const [x,f]=S[s],e=f?F(c+x):B(c+x);e.s=`segmento ${s}: ${e.s}`;segs.push([e.n,`col${r+i}B`]);wire(B(r+i),e)});pow('-',F(c+2))},
+      seg4:a=>{const r=C.segR(7,1000,['Uní el chip con las resistencias','Las salidas Q0 a Q6 manejan los segmentos, de la a a la g.'],C.Q);const c0=cols(17),c=c0+5;step('Poné el display de 4 dígitos','Va cruzado sobre el canal, con los puntos decimales hacia abajo. Este armado es para un display de cátodo común.');seq(6,i=>{H(c+i,2);H(c+i,7)});block(c0,16,[3,4,5,6]);mini('seg4',c,RY[7]);
+        step('Conectá los segmentos','Cada resistencia va a la pata de su segmento.');const S={a:[1,0],b:[5,0],c:[3,1],d:[1,1],e:[0,1],f:[2,0],g:[4,1]};[...'abcdefg'].forEach((s,i)=>{const [x,f]=S[s],e=f?F(c+x):B(c+x);e.s=`segmento ${s}: ${e.s}`;segs.push([e.n,`col${r+i}B`]);wire(B(r+i),e)});
+        step('Conectá los 4 dígitos','Estos cables van directo a la placa, que prende un dígito por vez.');[B(c),B(c+3),B(c+4),F(c+5)].forEach((e,i)=>{e.s=`dígito ${i+1}: ${e.s}`;wire(uno(a[i]),e)})},
+      mat:a=>{const r=C.segR(8,1000,['Uní el chip con las resistencias','Las salidas Q0 a Q7 manejan las 8 columnas de la matriz.'],C.Q);step('Acercá la matriz de LED','Las patas 1 a 8 son las del lado que tiene el modelo impreso. Este orden es el de la matriz 1088AS.');const m=mod('mat'),P=n=>{const e=n<9?m(53+27*(n-1),283,'pata '+n,[0,0,1],9):m(53+27*(16-n),19,'pata '+n,[0,0,-1],9);e.s+=' de la matriz';return e};
+        step('Conectá las columnas de la matriz','Van desde las resistencias hasta la matriz.');[13,3,4,10,6,11,15,16].forEach((n,i)=>wire(B(r+i),P(n)));step('Conectá las filas de la matriz','Van directo a la placa, que prende una fila por vez.');[9,14,8,12,1,7,2,5].forEach((n,i)=>wire(uno(a[i]),P(n)))}
+    };
+    let sr=0;const segs=[];
+    const potAt=()=>cols(7)+1,placePot=c=>{[0,2,4].forEach(i=>H(c+i,7));block(c-1,7,[3,4,5,6]);res.push([`col${c}F`,`col${c+2}F`,'pot'],[`col${c+2}F`,`col${c+4}F`,'pot']);mini('pot',c,RY[7])};
+    toks.forEach(([k,a])=>C[k](a));
+    /* energía: solo las líneas que se usan, con puentes entre los dos lados */
+    const n0=wires.length,lk=(sg,col)=>{const f=pw['F'+sg],k=pw['B'+sg];if(!f&&!k)return 0;const u=uno(sg==='+'?'5V':'GND');wires.push({a:u,b:rail('F'+sg,u.p[0]-1),c:col,st:1});if(k)wires.push({a:rail('F'+sg,3.7),b:rail('B'+sg,3.7),c:col,st:1});return 1};
+    const v=lk('+',RED);lk('-',BLK);
+    steps[1].d=`${v?'El cable rojo lleva los 5V a la línea roja y el negro une GND con la línea azul.':'Este proyecto solo necesita unir GND con la línea azul.'}${wires.length-n0>1+v?' Los puentes de la derecha pasan la energía al otro lado.':''} Si las líneas de tu protoboard están cortadas al medio, unilas también.`;
+    step('Enchufá el USB y probalo','Revisá los cables una vez más. Después conectá la placa a la computadora y cargá tu programa.');
+    unit('usb',[UX-3*US+.05*US,.36,UZ+US*(1.62-2.5)],{w:1,h:1,out:lcd?[-.1,3]:[-1.2,.6],lcd});
+    if(has('rfid')){const [x,z]=pos.rfid;steps[st()].d+=' Al final, acercá la tarjeta o el llavero al lector.';unit('mod',[x-.1,.55,z-.55],{i:33,s:.55,w:1.65,h:1.1,out:[0,-2.6],air:1});unit('mod',[x+.35,.5,z+.55],{i:32,s:.55,w:1.1,h:1.1,out:[1.9,-2.2],air:1})}
+    return {units,wires,res,segs,end,steps,UX,UZ}};
+  /* una vuelta para medir y otra para centrar en la protoboard */
+  const m=run(1);for(let s=Math.floor((49-m.end)/2);s>1;s--)try{return run(s)}catch(e){if(!/no entra/.test(e.message))throw e}
+  return m};
+/* fin planArm */
+
+/* ---------- banco de armado: piezas sueltas, cables y animación ---------- */
+const OHMC={220:['#e2332c','#e2332c','#8a4a1c'],1000:['#8a4a1c','#17181b','#e2332c'],10000:['#8a4a1c','#17181b','#f28a1c']};
+/* piezas chicas: el origen es el hueco de referencia, a la altura de la protoboard */
+const MINI={
+  res:(p,{v})=>{p.rod([0,0,-22],[0,0,11],1.6,STEEL,'m',6);p.rod([0,-60,-22],[0,-60,11],1.6,STEEL,'m',6);p.rod([0,0,11],[0,-60,11],1.6,STEEL,'m',6);p.rod([0,-14,11],[0,-46,11],4.6,'#d9b487','p',12);p.rod([0,-13,11],[0,-20,11],5.6,'#d9b487','p',12);p.rod([0,-40,11],[0,-47,11],5.6,'#d9b487','p',12);OHMC[v].forEach((c,i)=>p.rod([0,-22-i*5,11],[0,-25-i*5,11],5.1,c,'p',12));p.rod([0,-42,11],[0,-45,11],5.9,'#c89a24','m',12)},
+  led:(p,{v,i,n,bin})=>{const c={r:'#f03a30',y:'#ffc21c',g:'#25c354'}[v];[[0,-10],[-28,-18]].forEach(([y,m])=>{p.rod([0,y,-22],[0,y,8],1.6,STEEL,'m',6);p.rod([0,y,8],[0,m,24],1.6,STEEL,'m',6)});p.cyl(0,-14,17,22,5,c,'p',17,22);
+    const g=new THREE.CylinderGeometry(.145,.145,.18,20),s=new THREE.SphereGeometry(.145,20,12);s.translate(0,.09,0);const q=[g,s].map(o=>{o=o.toNonIndexed();o.setAttribute('color',new THREE.BufferAttribute(new Float32Array(o.attributes.position.count*3),3));return o}),l=p.lens(merge(q),0,-14,36,c,46);
+    p.on((t,o)=>l(o*(bin?(Math.floor(t*2.5)>>i&1):n===1?blink(t,1.4):Math.floor(t*1.6)%n===i?1:.04)))},
+  ldr:p=>{[0,21].forEach(y=>p.rod([0,y,-22],[0,y,30],1.6,STEEL,'m',6));p.cyl(0,10.5,18,30,8,'#e2bd8d');p.silk(38,g=>{g.fillStyle='#f3dcbc';g.beginPath();g.arc(0,10.5,16.5,0,7);g.fill();g.strokeStyle='#b0321e';g.lineWidth=2.4;g.stroke(new Path2D('M-9,1h18v5h-18v5h18v5h-18v5h18'))},-20,-9.5,40,40,5)},
+  ntc:p=>{[0,21].forEach(y=>p.rod([0,y,-22],[0,10.5+(y-10.5)*.5,32],1.6,STEEL,'m',6));p.sph(0,10.5,42,14,'#26282c')},
+  tilt:p=>{[0,35].forEach(y=>{p.rod([0,y,-22],[0,y,8],1.6,GOLD,'m',6);p.rod([0,y,8],[0,17+(y-17)*.3,14],1.6,GOLD,'m',6)});p.cyl(0,17,13,14,6,GOLD,'m');p.cyl(0,17,12,20,46,'#bfe0ee','g');p.cyl(0,17,13,66,6,GOLD,'m');const b=p.part(0,17,28,()=>p.sph(0,17,28,8,STEEL,'m')),y=b.position.y;p.on((t,o)=>{b.position.y=y+(o?Math.max(0,Math.sin(t*2))*.26:0)})},
+  buz:(p,{v})=>{[0,45].forEach(x=>p.rod([x,0,-22],[x,0,6],1.8,STEEL,'m',6));p.cyl(22.5,0,27,3,44,'#202226');p.cyl(22.5,0,25,47,2.5,'#2b2d32');p.cyl(22.5,0,6,49.5,1,'#000');p.silk(50,g=>{if(v){g.fillStyle='#f4f4ef';g.beginPath();g.arc(22.5,0,19,0,7);g.fill()}text(g,8,1,'+',17,v?'#d3271f':'#fff')},-5,-27.5,55,55,4);p.waves(22.5,0,52,'#fff6e6',48)},
+  pot:p=>{[0,30,60].forEach(x=>{p.box(x-3,-3,6,5,-20,28,GOLD,'m')});p.rbox(-8,-22,76,26,6,8,'#b5651f','p',3,2);p.cyl(30,-45,36,6,24,STEEL,'m');p.cyl(30,-45,17,30,16,GOLD,'m');const k=p.part(30,-45,46,()=>{p.cyl(30,-45,12,46,36,STEEL,'m');p.box(28,-57,4,24,81.5,2,'#24282c')});p.on((t,o)=>{if(o)k.rotation.y=Math.sin(t*1.2)*2.3})},
+  ir:p=>{[0,15,30].forEach(x=>p.box(x-1.8,-1.5,3.6,3,-22,44,STEEL,'m'));p.rbox(-7,-10,44,17,20,46,'#1c1d21','p',3,2);p.sph(15,8,46,14,'#2a2b30');p.waves(15,24,46,'#ff5a4a',40,'y')},
+  sr:p=>{times(8,i=>[0,-60].forEach(y=>p.box(i*15-2,y-1.5,4,3,-20,24,STEEL,'m')));p.chip(-7.5,-53,120,46,8,'74HC595',2,20,17)},
+  seg1:p=>{times(5,i=>[0,-83].forEach(y=>p.box(i*15-1.8,y-1.8,3.6,3.6,-20,26,STEEL,'m')));p.rbox(-8,-88,76,93,4,34,'#1b1c20','p',3,2);let last=-1;const d=p.silk(38,(g,n)=>{g.fillStyle='#131418';g.fillRect(-4,-84,68,85);g.save();g.transform(1,0,-.09,1,-4,0);seg7(g,11,-77,38,71,n);g.restore();g.fillStyle='#3a2020';g.beginPath();g.arc(57,-7,3.5,0,7);g.fill()},-4,-84,68,85,5,true);p.on((t,o)=>{const k=o?9-Math.floor(t)%10:8;if(k!==last){last=k;d(k)}})},
+  seg4:p=>{times(6,i=>[0,-83].forEach(y=>p.box(i*15-1.8,y-1.8,3.6,3.6,-20,26,STEEL,'m')));p.rbox(-77,-88,229,93,4,34,'#1b1c20','p',3,2);let last=-1;const d=p.silk(38,(g,n,c)=>{g.fillStyle='#131418';g.fillRect(-73,-84,221,85);g.save();g.transform(1,0,-.09,1,-4,0);[1,2,n/10|0,n%10].forEach((v,i)=>seg7(g,-66+i*54+(i>1?6:0),-75,38,67,v));g.restore();g.fillStyle=c?'#ff3626':'#3a2020';[-54,-30].forEach(y=>{g.beginPath();g.arc(39,y,4,0,7);g.fill()})},-73,-84,221,85,4,true);p.on((t,o)=>{const k=o?Math.floor(t*2):90;if(k!==last){last=k;d((k>>1)%60,k%2==0)}})},
+  usb:(p,{lcd})=>{const k=p.wire(lcd?[[-52,0,0],[-80,4,-6],[-92,60,-24],[-92,190,-28],[-92,330,-28]]:[[-52,0,0],[-100,6,-10],[-170,60,-27],[-210,170,-28],[-215,330,-28]],8,'#1f67d2',50,10);p.box(-14,-20,26,40,-18,36,STEEL,'m');p.rbox(-56,-27,46,54,-22,44,'#2b78e6','p',7,4);p.pulse(k,'#fff',11,.5);p.pulse(k,'#fff',11,.5,.5)}
+};
+const LIE={led:1,ldr:1,ntc:1,tilt:1,ir:1},TRAY={res:[.2,.75],led:[.42,.75],ldr:[.5,.7],ntc:[.4,.8],tilt:[.35,1],buz:[.75,.75],pot:[.95,1],ir:[.6,.9],sr:[1.4,.9],seg1:[.95,1.1],seg4:[2.5,1.1]};
+const makeBench=(plan,world)=>{
+  const g=new THREE.Group(),V=(a)=>new THREE.Vector3(...a),items=[],smooth=x=>x*x*(3-2*x);let live=false;
+  /* bandeja: las piezas chicas esperan a la derecha de la placa */
+  let tx=plan.UX+2.75,tz=2.5,rowH=0;const X0=tx;
+  plan.units.forEach(u=>{const p=u.k==='mod'?Piece(DATA[u.i].w,DATA[u.i].h):Piece(0,0);u.k==='mod'?BUILD[u.i](p):MINI[u.k](p,u);p.done();const root=new THREE.Group();root.add(p.body);root.scale.setScalar(u.s||1);g.add(root);
+    const to=V(u.p),from=to.clone(),size=u.mini?TRAY[u.k]:[u.w,u.h];let lie=0;
+    if(u.mini){const [w,d]=size;if(tx+w>X0+2.7){tx=X0;tz+=rowH+.12;rowH=0}rowH=Math.max(rowH,d);from.set(tx+w/2,LIE[u.k]?.17:.03,tz+d/2);
+      if(u.k==='res')from.z+=.3;if(u.k==='sr')from.x-=.52,from.z+=.3;if(u.k==='seg1')from.x-=.3,from.z+=.42;if(u.k==='seg4')from.x-=.37,from.z+=.42;if(u.k==='buz')from.x-=.22;if(u.k==='pot')from.x-=.3,from.z+=.45;if(u.k==='ir')from.x-=.15;if(LIE[u.k]){lie=-PI/2;from.z-=.3}tx+=w+.1}
+    else{from.x+=u.out[0];from.z+=u.out[1];if(u.air)from.y=0;if(u.k==='usb')from.y=.3}
+    p.anims.forEach(f=>f(0,0));items.push({u,st:u.st,k:0,wait:0,dur:u.mini?1:1.1,root,anims:p.anims,from,to,lie,size,set(e){
+      if(u.mini){const a=smooth(Math.min(1,e/.72)),b=smooth(Math.max(0,(e-.72)/.28));root.position.lerpVectors(from,to,a);root.position.y=(from.y+(to.y+.75-from.y)*a)*(1-b)+to.y*b+Math.sin(PI*a)*.35;root.rotation.x=lie*(1-a)}
+      else{const a=smooth(e);root.position.lerpVectors(from,to,a);root.position.y+=Math.sin(PI*a)*.55}}})});
+  /* cables */
+  const plug=new THREE.CylinderGeometry(.043,.043,.2,8),pm=new THREE.MeshStandardMaterial({color:lin('#1d1e22'),roughness:.55,envMapIntensity:.42}),up=new THREE.Vector3(0,1,0);
+  plan.wires.forEach((w,i)=>{const A=V(w.a.p),B=V(w.b.p),dA=V(w.a.d),dB=V(w.b.d),L=A.distanceTo(B),h=(w.own?.12:.24)+.1*L+(i*37%7)*.035,m=q=>{const v=A.clone().lerp(B,q);v.y=Math.max(A.y,B.y)+h;return v};
+    const s=w.own?.08:.24,c=new THREE.CatmullRomCurve3([A,A.clone().addScaledVector(dA,s),m(L<1?.4:.25),m(L<1?.6:.75),B.clone().addScaledVector(dB,s),B],false,'centripetal'),N=44,R=6,geo=new THREE.TubeGeometry(c,N,w.own?.026:.031,R),mat=new THREE.MeshStandardMaterial({color:lin(w.c),roughness:.45,envMapIntensity:.42}),o=new THREE.Mesh(geo,mat);o.castShadow=true;g.add(o);
+    const end=d=>{const q=new THREE.Mesh(plug,pm);q.quaternion.setFromUnitVectors(up,d);q.castShadow=true;g.add(q);return q},pa=w.own?null:end(dA),pb=w.own?null:end(dB);if(pa)pa.position.copy(A).addScaledVector(dA,.1);
+    items.push({w,st:w.st,k:0,wait:0,dur:.75,A,B,set(e){const a=smooth(e),n=Math.round(a*N);o.visible=n>0;geo.setDrawRange(0,n*R*6);if(pa){pa.visible=pb.visible=e>0;c.getPoint(n/N,pb.position);pb.position.addScaledVector(dB,.1)}}})});
+  items.forEach(o=>o.set(0));
+  /* centro y encuadres */
+  const box=l=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;l.forEach(([x,z,w,h])=>{a=Math.min(a,x-w/2);b=Math.max(b,x+w/2);c=Math.min(c,z-h/2);d=Math.max(d,z+h/2)});return {x:(a+b)/2,z:(c+d)/2,w:b-a,h:d-c}};
+  const rect=(o,p)=>[p.x,p.z,...o.size],units=items.filter(o=>o.u&&o.u.k!=='usb'&&!o.u.air),all=box(units.flatMap(o=>[rect(o,o.from),rect(o,o.to)])),done=box(units.map(o=>rect(o,o.to)));
+  g.position.set(-all.x,0,-all.z);world.add(g);
+  const shift=b=>({x:b.x-all.x,z:b.z-all.z,w:b.w,h:b.h}),last=plan.steps.length-1;
+  const view=n=>{if(n<=0)return shift(all);if(n>=last)return shift(done);const l=[];items.forEach(o=>{if(o.st!==n)return;if(o.w)l.push([o.A.x,o.A.z,.5,.5],[o.B.x,o.B.z,.5,.5]);else l.push(rect(o,o.to))});const b=box(l),W=Math.max(b.w,3.6),H=Math.max(b.h,2.8);return shift({x:b.x,z:b.z,w:W,h:H})};
+  let cur=-1;const queue=(l)=>{const gap=Math.min(.4,2.4/Math.max(1,l.length));l.forEach((o,i)=>o.wait=i*gap+.25)};
+  return {view,last,go(n,again){const old=cur;cur=n;const fw=items.filter(o=>o.st<=n&&(o.st>old||again&&o.st===n)),bk=items.filter(o=>o.st>n&&o.st<=old);if(again)fw.forEach(o=>{o.k=0;o.set(0)});fw.sort((a,b)=>a.st-b.st);queue(fw);queue(bk.reverse())},
+    tick(dt,T,power,calm){const now=cur===last&&items.every(o=>o.k===1);for(const o of items){const t=o.st<=cur?1:0;if(o.k!==t){if(calm)o.k=t;else if(o.wait>0)o.wait-=dt;else o.k=t?Math.min(1,o.k+dt/o.dur):Math.max(0,o.k-dt/o.dur);o.set(o.k)}if(o.anims&&o.u.i!==2&&(now||live))for(const f of o.anims)now?f(calm||!power?2:T,1):f(0,0)}live=now},
+    state:()=>({cur,moving:items.filter(o=>o.k!==(o.st<=cur?1:0)).length,live}),
+    free(){world.remove(g);const keep=new Set(Object.values(MAT));g.traverse(o=>{if(o.geometry&&!o.isSprite)o.geometry.dispose();if(o.material&&!keep.has(o.material)){if(o.material.map&&o.material.map!==GLOW)o.material.map.dispose();o.material.dispose()}})}}};
+
 /* ---------- escena ---------- */
 const start=()=>{
 const cv=$('c'),renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
@@ -390,8 +550,8 @@ const pieces=DATA.map((d,i)=>{const p=Piece(d.w,d.h);BUILD[i](p);p.done();const 
   p.anims.forEach(f=>f(0,0));world.add(root);root.rotation.y=((i*37)%7-3)*.013;
   return {...d,i,root,body:p.body,anims:p.anims,hit,c:b.getCenter(new THREE.Vector3()),r:b.getSize(new THREE.Vector3()).length()/2,drop:1,lift:0,size:1,x:0,z:0}});
 
-let cols=0,rows=0,bw=1,bh=1,proj=null,cat='todo';
-const inLab=()=>document.body.classList.contains('lab'),vis=p=>proj?proj.set.has(p.i):inLab()||cat==='todo'||p.cat===cat;
+let cols=0,rows=0,bw=1,bh=1,proj=null,bench=null,at=0,look=null,cat='todo';
+const inLab=()=>document.body.classList.contains('lab'),vis=p=>bench?false:proj?proj.set.has(p.i):inLab()||cat==='todo'||p.cat===cat;
 const pack=(items,n,tries)=>{let sd=7,best=null;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
   for(let t=0;t<tries;t++){const ord=items.map(k=>[k.i?k.w*k.h*(.25+rnd()*1.2)+k.h*2*rnd():999,k]).sort((a,b)=>b[0]-a[0]),g=[],pos={};let R=0,W=0;
     for(const [,k] of ord){let y=0,x,ok=false;for(;!ok;y++)for(x=0;x<=n-k.w&&!ok;x++){ok=true;for(let j=0;j<k.h&&ok;j++)for(let i=0;i<k.w&&ok;i++)if(g[y+j]&&g[y+j][x+i])ok=false}
@@ -412,8 +572,8 @@ let goal=null,offT=[0,0],off=[0,0];
 const fit=(now)=>{ // aleja la cámara hasta que entra toda la mesa
   const f=free(),top=f.l?1-40/f.H:1-2*document.querySelector('header').offsetHeight/f.H,bot=-1+2*(f.l?f.H-f.fh+14:$('cats').offsetHeight)/f.H,right=-1+2*f.fw/f.W-.015,el=.98,c=cam.clone(),v=new THREE.Vector3();
   offT=[(f.W-f.fw)/2,(f.H-f.fh)/2];c.setViewOffset(f.W,f.H,...offT,f.W,f.H);
-  let D=8,dz=0;search:for(;D<90;D+=.4)for(dz=-4;dz<=4;dz+=.25){let ok=true;c.position.set(0,Math.sin(el)*D,Math.cos(el)*D+dz);c.lookAt(0,0,dz);c.updateMatrixWorld();for(const x of [-1,1])for(const z of [-1,1]){v.set(x*(bw/2+.8),0,z*(bh/2+.8)).project(c);if(v.x<-.985||v.x>right||v.y>top-.05||v.y<bot+.02)ok=false}if(ok)break search}
-  goal={p:new THREE.Vector3(0,Math.sin(el)*D,Math.cos(el)*D+dz),t:new THREE.Vector3(0,0,dz)};ctl.maxDistance=D*1.25;
+  const q=look||{x:0,z:0,w:bw,h:bh};const lo=[];let D=look?4:8,dz=0;search:for(;D<90;D+=.4){for(dz=-4;dz<=4;dz+=.25){let ok=true;c.position.set(0,Math.sin(el)*D,Math.cos(el)*D+dz);c.lookAt(0,0,dz);c.updateMatrixWorld();for(const x of [-1,1])for(const z of [-1,1])for(const y of look?[0,1.25]:[0]){v.set(x*(q.w/2+(look?.35:.8)),y,z*(q.h/2+(look?.35:.8))).project(c);if(v.x<-.985||v.x>right||v.y>top-.05||v.y<bot+.02)ok=false}if(ok){if(!look)break search;lo.push(dz)}else if(lo.length)break}if(lo.length){dz=(lo[0]+lo[lo.length-1])/2;break}}
+  goal={p:new THREE.Vector3(q.x,Math.sin(el)*D,Math.cos(el)*D+dz+q.z),t:new THREE.Vector3(q.x,0,dz+q.z)};ctl.minDistance=look?2.5:5;ctl.maxDistance=look?60:Math.max(D*1.25,cam.position.distanceTo(ctl.target));
   if(now){off=[...offT];cam.setViewOffset(f.W,f.H,...off,f.W,f.H);cam.position.copy(goal.p);ctl.target.copy(goal.t);goal=null;ctl.update()}};
 
 /* escenario de la pieza levantada */
@@ -452,7 +612,7 @@ cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);
 const up=e=>{ptr.delete(e.pointerId);pinch=0;if(!held&&down&&e.type==='pointerup'&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<7){const i=pickAt(e);if(i>=0)show(i,true)}if(!ptr.size)down=null};
 addEventListener('pointerup',e=>{if(ptr.has(e.pointerId))up(e)});addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>hover=-1);
 cv.addEventListener('wheel',e=>{goal=null;if(held){e.preventDefault();zoom=Math.max(.45,Math.min(2,zoom*Math.exp(e.deltaY*.001)))}},{passive:false});
-addEventListener('keydown',e=>{if(!held){if(e.key==='Escape'&&inLab())proj?openLab():closeLab();return}if(e.key==='Escape')shut();if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+addEventListener('keydown',e=>{if(!held){if(bench){if(e.key==='ArrowRight'&&at<bench.last)goStep(at+1);if(e.key==='ArrowLeft'&&at)goStep(at-1);if(e.key==='Escape')closeArm();return}if(e.key==='Escape'&&inLab())proj?openLab():closeLab();return}if(e.key==='Escape')shut();if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
 
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('close').onclick=shut;$('view').onclick=()=>fit(calm.matches);
 $('power').onclick=()=>{power=!power;$('power').setAttribute('aria-pressed',power);if(!power)pieces.forEach(p=>p.anims.forEach(f=>f(0,0)))};
@@ -470,14 +630,22 @@ const openLab=()=>{document.body.classList.add('lab');const was=proj;proj=null;$
 const closeLab=()=>{proj=null;document.body.classList.remove('lab');relayout();$('proy').focus({preventScroll:true})};
 const openProj=n=>{const p=PROY[n];proj={n,set:new Set([...BASE,...p[2]])};$('lname').textContent=p[0];$('lx').textContent='Volver';$('lf').style.display='none';
   const bib=p[2].map(i=>BIB[i]).filter(Boolean),ojo=p[2].map(i=>OJO[i]).filter(Boolean),bt=i=>`<button data-i="${i}">${DATA[i].name}</button>`;
-  $('lb').innerHTML=`<p>${p[3]}</p><p><b>Nivel:</b> ${NIVEL[p[1]].toLowerCase()}</p><h3>Cómo se hace</h3><ol>${p[4].split('|').map(x=>`<li>${x}</li>`).join('')}</ol><h3>Piezas que usa</h3><div class="pz">${p[2].map(bt).join('')}</div><h3>La base de siempre</h3><div class="pz">${BASE.map(bt).join('')}</div>`+(bib.length?`<h3>Bibliotecas para instalar</h3><p>${bib.join(', ')}.</p>`:'')+(ojo.length?`<h3>Tené en cuenta</h3>${ojo.map(x=>`<p>${x}</p>`).join('')}`:'');
+  $('lb').innerHTML=`<p>${p[3]}</p><button id="arm">Armarlo paso a paso</button><p><b>Nivel:</b> ${NIVEL[p[1]].toLowerCase()}</p><h3>Cómo funciona</h3><ol>${p[4].split('|').map(x=>`<li>${x}</li>`).join('')}</ol><h3>Piezas que usa</h3><div class="pz">${p[2].map(bt).join('')}</div><h3>La base de siempre</h3><div class="pz">${BASE.map(bt).join('')}</div>`+(bib.length?`<h3>Bibliotecas para instalar</h3><p>${bib.join(', ')}.</p>`:'')+(ojo.length?`<h3>Tené en cuenta</h3>${ojo.map(x=>`<p>${x}</p>`).join('')}`:'');
   $('lb').scrollTop=0;relayout();$('lname').focus({preventScroll:true})};
+/* paso a paso */
+const drawStep=()=>{const s=bench.plan.steps[at],w=bench.plan.wires.filter(x=>x.st===at&&!x.own),n=bench.last+1;
+  $('lb').innerHTML=`<p id="acount"><b>Paso ${at+1} de ${n}</b></p><progress max="${n}" value="${at+1}" aria-labelledby="acount"></progress><h3 class="st" id="ast" tabindex="-1">${s.t}</h3><p>${s.d}</p>`+(w.length?`<ul class="lw2">${w.map(x=>`<li><i style="background:${x.c}"></i><span>${x.a.s} → ${x.b.s}</span></li>`).join('')}</ul>`:'');
+  $('lb').scrollTop=0;$('aprev').textContent=at?'Anterior':'Salir';$('anext').textContent=at===bench.last?'Terminar':'Siguiente';$('ast').focus({preventScroll:true})};
+const goStep=(n,again)=>{at=n;bench.go(n,again);drawStep();look=bench.view(n);fit(calm.matches)};
+const openArm=()=>{const n=proj.n,plan=planArm(ARM[n]);bench=makeBench(plan,world);bench.plan=plan;hover=-1;cv.classList.remove('hit');document.body.classList.add('arm');goStep(0)};
+const closeArm=()=>{const n=proj.n;bench.free();bench=null;look=null;document.body.classList.remove('arm');openProj(n);$('arm').focus({preventScroll:true})};
+$('aprev').onclick=()=>at?goStep(at-1):closeArm();$('anext').onclick=()=>at<bench.last?goStep(at+1):closeArm();$('aagain').onclick=()=>goStep(at,true);
 $('lf').insertAdjacentHTML('beforeend',['Todos',...NIVEL.slice(1)].map((t,i)=>`<button id="lvl-${i}" data-l="${i}" aria-pressed="${!i}">${t}</button>`).join(''));
 pieces.filter(p=>PROY.some(x=>x[2].includes(p.i))).forEach(p=>$('with').add(new Option('Con: '+p.name,p.i)));
 const setLvl=n=>{lvl=n;$('lf').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===n))};
 $('lf').onclick=e=>{const b=e.target.closest('button');if(b){setLvl(+b.dataset.l);openLab()}};$('with').onchange=()=>openLab();
-$('proy').onclick=()=>{setLvl(0);$('with').value='';openLab()};$('lx').onclick=()=>proj?openLab():closeLab();
-$('lb').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.p?openProj(+b.dataset.p):show(+b.dataset.i,true)};
+$('proy').onclick=()=>{setLvl(0);$('with').value='';openLab()};$('lx').onclick=()=>bench?closeArm():proj?openLab():closeLab();
+$('lb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='arm')return openArm();b.dataset.p?openProj(+b.dataset.p):show(+b.dataset.i,true)};
 $('plus').onclick=()=>{const i=cur;shut();setLvl(0);$('with').value=i;proj=null;openLab()};
 
 resize();const ro=new ResizeObserver(resize);ro.observe(cv);const ro2=new ResizeObserver(frame);ro2.observe($('panel'));
@@ -492,6 +660,7 @@ const tick=now=>{
   renderer.clear();
   if(fade<1){
     for(const p of pieces){if(p===held)continue;const see=vis(p);p.size=calm.matches?+see:ease(p.size,see?1:0,9);p.x=calm.matches?p.tx:ease(p.x,p.tx,6);p.z=calm.matches?p.tz:ease(p.z,p.tz,6);p.root.visible=p.size>.02;p.drop=Math.max(0,p.drop-dt*(T>p.i*.03?1.9:0));p.lift=ease(p.lift,hover===p.i&&see?.35:0,9);const d=p.drop;p.root.position.set(p.x,d*d*7+p.lift,p.z);p.root.scale.setScalar(Math.max(.001,p.size));if(power&&p.root.visible)for(const f of p.anims)f(T,1)}
+    if(bench)bench.tick(dt,T,power,calm.matches);
     renderer.render(world,cam)}
   if(fade>0){
     back.material.opacity=fade;const G=held;
