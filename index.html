@@ -118,7 +118,7 @@ const PROY=[
 ["Contador binario",1,[11,7,8],"Ocho LED que cuentan en el idioma de las computadoras.","El 74HC595 recibe el número usando solo 3 pines.|Cada salida maneja un LED con su resistencia.|El programa suma uno y vuelve a enviar."],
 ["Semáforo con cuenta regresiva",2,[7,23,10,8],"Muestra cuántos segundos faltan para cruzar.","Partí del semáforo básico.|El display cuenta de 9 a 0 mientras dura la luz verde.|El buzzer pita cada segundo para avisar."],
 ["Termómetro de colores",2,[18,8,25,4],"Azul si hace frío, verde si está bien, rojo si hace calor.","El termistor y una resistencia forman un divisor que la placa lee.|El programa calcula la temperatura aproximada.|El módulo RGB cambia de color según el rango."],
-["Mini estación del clima",2,[14,35,9,8,4],"Temperatura y humedad en una pantalla.","El DHT11 mide el aire cada dos segundos.|El programa revisa que la lectura sea válida.|La LCD muestra un dato en cada renglón."],
+["Mini estación del clima",2,[14,35,4],"Temperatura y humedad en una pantalla.","El DHT11 mide el aire cada dos segundos.|El programa revisa que la lectura sea válida.|La LCD muestra un dato en cada renglón."],
 ["Reloj digital",2,[34,22,11,8,4],"Da la hora y no se atrasa al desenchufarlo.","El DS1302 guarda la hora con su pila.|El 74HC595 maneja los segmentos para ahorrar pines.|El programa prende los 4 dígitos por turnos, tan rápido que parecen fijos."],
 ["Cronómetro",2,[22,11,29,8,4],"Arranca y para apretando el joystick.","Al presionar la palanca, el programa guarda el tiempo con millis().|El display se actualiza sin frenar la cuenta.|Otra presión lo detiene."],
 ["Luces a control remoto",2,[20,21,7,8],"Cada botón del control maneja un LED.","Primero leé el código de cada botón en el Monitor Serie.|Asigná un código a cada LED.|Al recibirlo, el programa prende o apaga esa luz."],
@@ -370,7 +370,7 @@ function times2(n,f){return Array.from({length:n},(_,i)=>f(i))}
    ARM: qué se conecta en cada proyecto y a qué pin, en el orden de PROY.
    planArm() es puro cálculo: ubica piezas y cables hueco por hueco y arma los textos. */
 const ARM=['led:r13,y12,g11','led:y2,y3,r4,r5,r6,r7,y8,y9','ldr:A0 led:y9','pot:A0 led:g9','pot:A0 rgb:9,10,11','seg1:2,3,4,5,6,7,8 tilt:10','tilt:2 buzA:8','flame:2 led:r13 buzA:8','water:A0 led:g11,y12,r13 buzA:8','sound:-,2 led:y13','buzP:8','ldr:A0 buzP:8','led:y13 buzP:8','pot:A0 servo:9','sr:11,12,8 qled:r,r,r,r,g,g,g,g',
-'led:r13,y12,g11 seg1:2,3,4,5,6,7,8 buzA:9','ntc:A0 rgb:9,10,11','lcd:12,11,5,4,3,2 dht:7','rtc:6,7,9 sr:11,12,8 seg4:2,3,4,5','sr:11,12,8 seg4:2,3,4,5 joy:-,-,9','ir:11 led:r5,y6,g7','ir:11 servo:9','ldr:A0 step:8,9,10,11','sound:A0,- led:g2,g3,y4,y5,r6,r7','led:g13 joy:-,-,2 buzA:8','key:9,8,7,6,5,4,3,2 buzP:10','key:9,8,7,6,5,4,3,2 led:r10,y11,g12,r13 buzP:A0','sr:11,12,10 mat:2,3,4,5,6,7,8,9','lcd:12,11,5,4,3,2 key:9,8,7,6,A0,A1,A2,A3','lcd:12,11,5,4,3,2 key:9,8,7,6,A0,A1,A2,A3 buzA:10','rfid:10,13,11,12,9 lcd:7,6,5,4,3,2','joy:A0,-,- servo:9','ldr:A0 ldr:A1 servo:9','joy:A0,-,2 step:8,9,10,11','rtc:5,6,7 step:8,9,10,11',
+'led:r13,y12,g11 seg1:2,3,4,5,6,7,8 buzA:9','ntc:A0 rgb:9,10,11','lcdi:A4,A5 dht:7','rtc:6,7,9 sr:11,12,8 seg4:2,3,4,5','sr:11,12,8 seg4:2,3,4,5 joy:-,-,9','ir:11 led:r5,y6,g7','ir:11 servo:9','ldr:A0 step:8,9,10,11','sound:A0,- led:g2,g3,y4,y5,r6,r7','led:g13 joy:-,-,2 buzA:8','key:9,8,7,6,5,4,3,2 buzP:10','key:9,8,7,6,5,4,3,2 led:r10,y11,g12,r13 buzP:A0','sr:11,12,10 mat:2,3,4,5,6,7,8,9','lcd:12,11,5,4,3,2 key:9,8,7,6,A0,A1,A2,A3','lcd:12,11,5,4,3,2 key:9,8,7,6,A0,A1,A2,A3 buzA:10','rfid:10,13,11,12,9 lcd:7,6,5,4,3,2','joy:A0,-,- servo:9','ldr:A0 ldr:A1 servo:9','joy:A0,-,2 step:8,9,10,11','rtc:5,6,7 step:8,9,10,11',
 'rtc:6,7,9 sr:11,12,8 seg4:2,3,4,5 joy:A0,A1,A2 buzA:10','lcd:12,11,5,4,3,2 key:9,8,7,6,A0,A1,A2,A3 servo:10 buzA:13','rfid:10,13,11,12,9 led:g5,r6 buzA:4 servo:3','rfid:10,13,11,12,9 key:2,3,4,5,6,7,8,A0 buzA:A2 servo:A1','rfid:10,13,11,12,9 rtc:A0,A1,A2 lcd:7,6,5,4,3,2','sr:11,12,10 mat:2,3,4,5,6,7,8,9 joy:A0,A1,-','sr:11,12,10 mat:2,3,4,5,6,7,8,9 pot:A0','rtc:6,7,8 lcd:12,11,5,4,3,2 servo:9','dht:7 lcd:12,11,5,4,3,2 buzA:9 relay:8','flame:7 water:A0 sound:-,9 tilt:8 lcd:12,11,5,4,3,2 buzP:10','dht:7 ldr:A0 ir:8 lcd:12,11,5,4,3,2 relay:9','ir:12 seg1:2,3,4,5,6,7,13 step:8,9,10,11'];
 const planArm=str=>{
   const RY=[87.25,98.75,110.25,121.75,133.25,170.25,181.75,193.25,204.75,216.25],RL={'B+':45.25,'B-':59.25,'F+':237.25,'F-':251.25};
@@ -390,7 +390,7 @@ const planArm=str=>{
     const cols=(n,ok=()=>true)=>{while(!ok(cur))cur++;const c=cur;cur+=n;end=cur;if(end>48)throw Error('no entra');return c};
     const rl=c=>c%6!=5&&!Object.keys(RL).some(k=>used.has(c+':'+k));
     /* placa */
-    const UX=lcd?1.6:.4,US=.8,UZ=4,uno=n=>{n=String(n);take('uno'+n);let x,y=70;const D=['','','','G','13','12','11','10','9','8'].indexOf(n),A=['7','6','5','4','3','2','1','0'].indexOf(n);
+    const UX=lcd?1.6:has('lcdi')?-2:.4,US=.8,UZ=4,uno=n=>{n=String(n);take('uno'+n);let x,y=70;const D=['','','','G','13','12','11','10','9','8'].indexOf(n),A=['7','6','5','4','3','2','1','0'].indexOf(n);
       if(D>0)x=208+18*D;else if(A>=0)x=400+18*A;else{y=424;x=n[0]==='A'?432+18*n[1]:260+18*{'3.3V':3,'5V':4,GND:5}[n]}
       return {p:[UX+US*(x/100-3),.664,UZ+US*(y/100-2.5)],d:[0,1,0],n:'uno'+n,s:/^\d+$/.test(n)?'pin '+n:n==='3.3V'||n==='5V'||n==='GND'?n+' de la placa':'pin '+n}};
     const unit=(k,p,o={})=>{const u={k,p,st:st(),...o};units.push(u);return u};
@@ -444,6 +444,9 @@ const planArm=str=>{
         const N=['VSS','VDD','V0','RS','RW','E','D0','D1','D2','D3','D4','D5','D6','D7','A','K'],P=pins(N,(i,n)=>({p:[X+s*((86+20*i)/100-2.5),s*.2,Z+s*(.52-1.5)],d:[0,1,0],n:'lcd.'+n,s:`${n} (pin ${i+1}) de la LCD`}));
         step('Dale energía a la pantalla','Son los pines de los extremos. El del medio del potenciómetro va a V0.');pow('+',F(c));pow('-',F(c+4));wire(F(c+2),P.V0);pow('-',P.VSS);pow('+',P.VDD);pow('-',P.RW);pow('+',B(r));wire(F(r),P.A,RED);pow('-',P.K);
         step('Conectá los datos de la pantalla','Los pines D0 a D3 quedan libres: con cuatro cables de datos alcanza.');['RS','E','D4','D5','D6','D7'].forEach((n,i)=>wire(uno(a[i]),P[n]))},
+      lcdi:a=>{const s=.8,X=UX+3*US+1.1+2.5*s,Z=4,Y=.24;step('Acercá la pantalla LCD','Tu pantalla trae atrás un adaptador I2C, así que usa solo 4 cables. No necesita potenciómetro ni resistencia.');unit('mod',[X,Y,Z],{i:35,s,w:5*s,h:3*s,out:[1.2,.6],i2c:1});
+        const N=['GND','VCC','SDA','SCL'],P=pins(N,(i,n)=>({p:[X+s*(-.12-2.5),Y-s*.15,Z+s*((70+24*i)/100-1.5)],d:[-1,0,0],n:'lcdi.'+n,s:n+' de la LCD'}));
+        step('Conectá la pantalla LCD','Guiate por los nombres impresos en el adaptador. SDA va siempre en A4 y SCL en A5. El tornillo azul de atrás ajusta el contraste.');pow('+',P.VCC);pow('-',P.GND);wire(uno(a[0]),P.SDA);wire(uno(a[1]),P.SCL)},
       sr:a=>{const c=cols(9);sr=c;step('Poné el 74HC595','Va cruzado sobre el canal del medio, con la muesca hacia la izquierda.');seq(8,i=>{H(c+i,6);H(c+i,3)});block(c,8,[4,5]);mini('sr',c,RY[6]);
         step('Conectá el 74HC595','La placa le manda los datos con solo tres cables: DS, SHCP y STCP.');const N=(e,n)=>(e.s=`${n}: ${e.s}`,e);pow('-',N(F(c+7),'GND'));pow('+',N(B(c),'VCC'));pow('-',N(B(c+3),'OE'));pow('+',N(B(c+6),'MR'));wire(uno(a[0]),N(B(c+2),'DS'));wire(uno(a[1]),N(B(c+5),'SHCP'));wire(uno(a[2]),N(B(c+4),'STCP'))},
       Q:i=>{const e=i?F(sr+i-1):B(sr+1);e.s=`Q${i}: ${e.s}`;return e},
@@ -498,7 +501,7 @@ const makeBench=(plan,world)=>{
   const g=new THREE.Group(),V=(a)=>new THREE.Vector3(...a),items=[],smooth=x=>x*x*(3-2*x);let live=false;
   /* bandeja: las piezas chicas esperan a la derecha de la placa */
   let tx=plan.UX+2.75,tz=2.5,rowH=0;const X0=tx;
-  plan.units.forEach(u=>{const p=u.k==='mod'?Piece(DATA[u.i].w,DATA[u.i].h):Piece(0,0);u.k==='mod'?BUILD[u.i](p):MINI[u.k](p,u);p.done();const root=new THREE.Group();root.add(p.body);root.scale.setScalar(u.s||1);g.add(root);
+  plan.units.forEach(u=>{const p=u.k==='mod'?Piece(DATA[u.i].w,DATA[u.i].h):Piece(0,0);u.k==='mod'?BUILD[u.i](p):MINI[u.k](p,u);if(u.i2c){p.box(24,56,190,104,-24,6,'#17181b');p.box(20,60,16,92,-24,16,BLACK);times(4,i=>p.box(-16,67+i*24,40,6,-18,6,GOLD,'m'))}p.done();const root=new THREE.Group();root.add(p.body);root.scale.setScalar(u.s||1);g.add(root);
     const to=V(u.p),from=to.clone(),size=u.mini?TRAY[u.k]:[u.w,u.h];let lie=0;
     if(u.mini){const [w,d]=size;if(tx+w>X0+2.7){tx=X0;tz+=rowH+.12;rowH=0}rowH=Math.max(rowH,d);from.set(tx+w/2,LIE[u.k]?.17:.03,tz+d/2);
       if(u.k==='res')from.z+=.3;if(u.k==='sr')from.x-=.52,from.z+=.3;if(u.k==='seg1')from.x-=.3,from.z+=.42;if(u.k==='seg4')from.x-=.37,from.z+=.42;if(u.k==='buz')from.x-=.22;if(u.k==='pot')from.x-=.3,from.z+=.45;if(u.k==='ir')from.x-=.15;if(LIE[u.k]){lie=-PI/2;from.z-=.3}tx+=w+.1}
@@ -629,7 +632,7 @@ const openLab=()=>{document.body.classList.add('lab');const was=proj;proj=null;$
   relayout();const q=was&&$('lb').querySelector(`[data-p="${was.n}"]`);if(q)q.focus();else{$('lb').scrollTop=0;$('lname').focus({preventScroll:true})}};
 const closeLab=()=>{proj=null;document.body.classList.remove('lab');relayout();$('proy').focus({preventScroll:true})};
 const openProj=n=>{const p=PROY[n];proj={n,set:new Set([...BASE,...p[2]])};$('lname').textContent=p[0];$('lx').textContent='Volver';$('lf').style.display='none';
-  const bib=p[2].map(i=>BIB[i]).filter(Boolean),ojo=p[2].map(i=>OJO[i]).filter(Boolean),bt=i=>`<button data-i="${i}">${DATA[i].name}</button>`;
+  const i2c=/lcdi/.test(ARM[n]),bib=p[2].map(i=>i2c&&i===35?'LiquidCrystal I2C':BIB[i]).filter(Boolean),ojo=p[2].map(i=>i2c&&i===35?'Este armado es para una pantalla con adaptador I2C, la de 4 pines. Si prende pero no se ven letras, girá despacio el tornillo azul de atrás.':OJO[i]).filter(Boolean),bt=i=>`<button data-i="${i}">${DATA[i].name}</button>`;
   $('lb').innerHTML=`<p>${p[3]}</p><button id="arm">Armarlo paso a paso</button><p><b>Nivel:</b> ${NIVEL[p[1]].toLowerCase()}</p><h3>Cómo funciona</h3><ol>${p[4].split('|').map(x=>`<li>${x}</li>`).join('')}</ol><h3>Piezas que usa</h3><div class="pz">${p[2].map(bt).join('')}</div><h3>La base de siempre</h3><div class="pz">${BASE.map(bt).join('')}</div>`+(bib.length?`<h3>Bibliotecas para instalar</h3><p>${bib.join(', ')}.</p>`:'')+(ojo.length?`<h3>Tené en cuenta</h3>${ojo.map(x=>`<p>${x}</p>`).join('')}`:'');
   $('lb').scrollTop=0;relayout();$('lname').focus({preventScroll:true})};
 /* paso a paso */
