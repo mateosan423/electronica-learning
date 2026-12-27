@@ -42,9 +42,10 @@ aside p{margin:0}#qty{font-weight:600;font-size:16px}
 #arm{margin-top:14px;background:#ffc93c;color:#24160a}#lw{display:none;padding:12px 24px 18px;border-top:2px solid #ffc93c;gap:8px}.arm #lw{display:grid;grid-template-columns:1fr 1fr}#lw button{padding:0 8px}#anext{background:var(--sel);color:var(--selt)}#aagain{grid-column:1/-1}.lw2{list-style:none;padding:0!important;margin:14px 0 0!important}.lw2 li{display:grid;grid-template-columns:16px 1fr;gap:10px;align-items:start;padding:7px 0;margin:0!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);font-size:16px;line-height:1.35}.lw2 i{width:16px;height:16px;border-radius:50%;margin-top:3px;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent)}#lb .st{font-size:24px;margin:4px 0 0}#lb progress{width:100%;height:8px;accent-color:#ffc93c;margin-top:8px;display:block}
 #plus{align-self:start}#proy{background:var(--sel);color:var(--selt)}
 #tip{position:absolute;left:24px;bottom:22px;margin:0;font-weight:600;color:#24160a;visibility:hidden;pointer-events:none}.open #tip{visibility:visible}
+#cam{position:absolute;left:24px;bottom:20px;display:none;gap:8px;align-items:center;flex-wrap:wrap;right:480px;pointer-events:none}.cam #cam{display:flex}.open #cam{display:none}#cam button{pointer-events:auto}#cam p{margin:0;font-weight:600;font-size:16px;padding:9px 14px;border-radius:8px;background:var(--btn)}#cam .r{font-size:24px;width:48px;padding:0}#cam .fin{display:none}@media(pointer:coarse){#cam .fin{display:inline}#cam .rat{display:none}}
 #load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;font-weight:600;pointer-events:none}
 @media(max-width:760px){header{padding:14px 16px}nav{padding:10px 16px 14px}header p{font-size:15px}.tools select{flex:1 1 120px}
-aside{inset:auto 10px 10px;width:auto;max-height:54%;padding:18px;gap:9px;transform:translateY(110%);font-size:16px}#tip{top:14px;bottom:auto;left:16px}#lab{width:auto;height:56%;max-height:none;padding:0}.lh{padding:14px 16px 10px;gap:8px}.lh h2{font-size:26px}.lf{gap:6px}.lf button{padding:0 4px;font-size:16px}#lb{padding:4px 16px 18px}.arm #lab{height:50%}.arm .lh{padding:8px 12px 8px 16px}.arm .lh h2{font-size:21px}#lw{padding:8px 12px 10px}.arm #lw{grid-template-columns:1fr auto 1fr}#aagain{grid-column:auto;order:0}#anext{order:1}#lb .st{font-size:20px}}
+aside{inset:auto 10px 10px;width:auto;max-height:54%;padding:18px;gap:9px;transform:translateY(110%);font-size:16px}#tip{top:14px;bottom:auto;left:16px}#cam{top:10px;bottom:auto;left:10px;right:10px;gap:6px}#cam p{font-size:14px;padding:4px 10px}#lab{width:auto;height:56%;max-height:none;padding:0}.lh{padding:14px 16px 10px;gap:8px}.lh h2{font-size:26px}.lf{gap:6px}.lf button{padding:0 4px;font-size:16px}#lb{padding:4px 16px 18px}.arm #lab{height:50%}.arm .lh{padding:8px 12px 8px 16px}.arm .lh h2{font-size:21px}#lw{padding:8px 12px 10px}.arm #lw{grid-template-columns:1fr auto 1fr}#aagain{grid-column:auto;order:0}#anext{order:1}#lb .st{font-size:20px}}
 @media(prefers-reduced-motion:reduce){aside{transition:none}}
 </style>
 </head>
@@ -54,6 +55,7 @@ aside{inset:auto 10px 10px;width:auto;max-height:54%;padding:18px;gap:9px;transf
 <div class="tools"><button id="proy">Proyectos</button><select id="pick" aria-label="Ir a una pieza"><option value="">Ir a una pieza</option></select><button id="view">Ver toda la mesa</button><button id="power" aria-pressed="true">Animación</button></div></header>
 <nav id="cats" aria-label="Filtrar por tipo"></nav>
 <p id="tip">Arrastrá para girarla</p>
+<div id="cam" role="group" aria-label="Mover la cámara"><button class="r" id="cl" aria-label="Girar la vista a la izquierda">↺</button><button class="r" id="cr" aria-label="Girar la vista a la derecha">↻</button><button id="c0">Vista inicial</button><p><span class="rat">Arrastrá para girar. Clic derecho para mover. Rueda para acercar.</span><span class="fin">Un dedo gira. Dos dedos acercan y mueven.</span></p></div>
 <aside id="panel" aria-labelledby="name"><h2 id="name" tabindex="-1"></h2><p id="qty"></p><p id="desc"></p><p id="use"><b>Para probar</b><span id="idea"></span></p><button id="plus"></button><div class="ctl"><button id="prev">Anterior</button><button id="next">Siguiente</button><button id="close">Dejar en la mesa</button></div></aside>
 <aside id="lab" aria-labelledby="lname"><div class="lh"><div class="lt"><h2 id="lname" tabindex="-1">Proyectos</h2><button id="lx">Cerrar</button></div><div class="lf" id="lf"><select id="with" aria-label="Que use una pieza"><option value="">Con cualquier pieza</option></select></div></div><div id="lb" tabindex="-1"></div><div id="lw"><button id="aprev">Anterior</button><button id="anext">Siguiente</button><button id="aagain">Repetir</button></div></aside>
 <p id="load">Armando la mesa…</p>
@@ -572,13 +574,17 @@ const layout=()=>{
   const s=new THREE.Shape(),W=n/2+.7,H=rows/2+.7,r=.7;s.moveTo(-W+r,-H);s.lineTo(W-r,-H);s.quadraticCurveTo(W,-H,W,-H+r);s.lineTo(W,H-r);s.quadraticCurveTo(W,H,W-r,H);s.lineTo(-W+r,H);s.quadraticCurveTo(-W,H,-W,H-r);s.lineTo(-W,-H+r);s.quadraticCurveTo(-W,-H,-W+r,-H);
   const g=new THREE.ExtrudeGeometry(s,{depth:.5,bevelSize:.08,bevelThickness:.08,bevelSegments:3});g.rotateX(-PI/2);g.translate(0,-.58,0);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/11,uv.getY(i)/11);table=new THREE.Mesh(g,wood);table.receiveShadow=true;world.add(table);
   const m=Math.hypot(n,rows)/2+1;Object.assign(sun.shadow.camera,{left:-m,right:m,top:m,bottom:-m,far:m*5});sun.shadow.camera.updateProjectionMatrix();sun.position.set(-m*.7,m*1.7,m*.35);return true};
-let goal=null,offT=[0,0],off=[0,0];
+let goal=null,offT=[0,0],off=[0,0],mine=false; // mine: el usuario eligió el ángulo y se respeta entre pasos
+const angle=()=>new THREE.Spherical().setFromVector3(goal?goal.p.clone().sub(goal.t):cam.position.clone().sub(ctl.target));
+const camMode=()=>{const p=!!proj,M=THREE.MOUSE,H=THREE.TOUCH;document.body.classList.toggle('cam',p);ctl.mouseButtons.LEFT=p?M.ROTATE:M.PAN;ctl.mouseButtons.RIGHT=p?M.PAN:M.ROTATE;ctl.touches.ONE=p?H.ROTATE:H.PAN;ctl.touches.TWO=p?H.DOLLY_PAN:H.DOLLY_ROTATE;ctl.maxPolarAngle=p?1.5:1.35};
 const fit=(now)=>{ // aleja la cámara hasta que entra toda la mesa
-  const f=free(),top=f.l?1-40/f.H:1-2*document.querySelector('header').offsetHeight/f.H,bot=-1+2*(f.l?f.H-f.fh+14:$('cats').offsetHeight)/f.H,right=-1+2*f.fw/f.W-.015,el=.98,c=cam.clone(),v=new THREE.Vector3();
+  const f=free(),top=f.l?1-(proj&&f.W<=760?190:40)/f.H:1-2*document.querySelector('header').offsetHeight/f.H,bot=-1+2*(f.l?f.H-f.fh+(proj&&f.W>760?80:14):$('cats').offsetHeight)/f.H,right=-1+2*f.fw/f.W-.015,an=mine?angle():null,el=an?PI/2-an.phi:.98,az=an?an.theta:0,sa=Math.sin(az),ca=Math.cos(az),c=cam.clone(),v=new THREE.Vector3();
   offT=[(f.W-f.fw)/2,(f.H-f.fh)/2];c.setViewOffset(f.W,f.H,...offT,f.W,f.H);
-  const q=look||{x:0,z:0,w:bw,h:bh};const lo=[];let D=look?4:8,dz=0;search:for(;D<90;D+=.4){for(dz=-4;dz<=4;dz+=.25){let ok=true;c.position.set(0,Math.sin(el)*D,Math.cos(el)*D+dz);c.lookAt(0,0,dz);c.updateMatrixWorld();for(const x of [-1,1])for(const z of [-1,1])for(const y of look?[0,1.25]:[0]){v.set(x*(q.w/2+(look?.35:.8)),y,z*(q.h/2+(look?.35:.8))).project(c);if(v.x<-.985||v.x>right||v.y>top-.05||v.y<bot+.02)ok=false}if(ok){if(!look)break search;lo.push(dz)}else if(lo.length)break}if(lo.length){dz=(lo[0]+lo[lo.length-1])/2;break}}
-  goal={p:new THREE.Vector3(q.x,Math.sin(el)*D,Math.cos(el)*D+dz+q.z),t:new THREE.Vector3(q.x,0,dz+q.z)};ctl.minDistance=look?2.5:5;ctl.maxDistance=look?60:Math.max(D*1.25,cam.position.distanceTo(ctl.target));
+  const q=look||{x:0,z:0,w:bw,h:bh};const lo=[];let D=look?4:8,dz=0;search:for(;D<90;D+=.4){for(dz=-4;dz<=4;dz+=.25){let ok=true;c.position.set(sa*(Math.cos(el)*D+dz),Math.sin(el)*D,ca*(Math.cos(el)*D+dz));c.lookAt(sa*dz,0,ca*dz);c.updateMatrixWorld();for(const x of [-1,1])for(const z of [-1,1])for(const y of look?[0,1.25]:[0]){v.set(x*(q.w/2+(look?.35:.8)),y,z*(q.h/2+(look?.35:.8))).project(c);if(v.x<-.985||v.x>right||v.y>top-.05||v.y<bot+.02)ok=false}if(ok){if(!look)break search;lo.push(dz)}else if(lo.length)break}if(lo.length){dz=(lo[0]+lo[lo.length-1])/2;break}}
+  goal={p:new THREE.Vector3(q.x+sa*(Math.cos(el)*D+dz),Math.sin(el)*D,q.z+ca*(Math.cos(el)*D+dz)),t:new THREE.Vector3(q.x+sa*dz,0,q.z+ca*dz)};ctl.minDistance=look?2.5:5;ctl.maxDistance=look?60:Math.max(D*1.25,cam.position.distanceTo(ctl.target));
   if(now){off=[...offT];cam.setViewOffset(f.W,f.H,...off,f.W,f.H);cam.position.copy(goal.p);ctl.target.copy(goal.t);goal=null;ctl.update()}};
+const turn=d=>{const a=angle(),t=(goal?goal.t:ctl.target).clone();a.theta+=d;mine=true;goal={p:new THREE.Vector3().setFromSpherical(a).add(t),t};if(calm.matches){cam.position.copy(goal.p);ctl.target.copy(t);goal=null}};
+$('cl').onclick=()=>turn(-PI/4);$('cr').onclick=()=>turn(PI/4);$('c0').onclick=()=>{mine=false;fit(calm.matches)};
 
 /* escenario de la pieza levantada */
 const back=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,depthTest:false}));back.position.z=-30;const bg=new THREE.Scene();bg.add(back);
@@ -612,6 +618,7 @@ let hover=-1;
 cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];goal=null;ptr.set(e.pointerId,[e.clientX,e.clientY]);if(held)try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);
   if(held){if(!o)return;const n=[e.clientX,e.clientY];ptr.set(e.pointerId,n);touched=true;if(ptr.size>1){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom=Math.max(.45,Math.min(2,zoom*pinch/d));pinch=d}else{yaw+=(n[0]-o[0])*.01;tilt=Math.max(-.5,Math.min(2,tilt+(n[1]-o[1])*.01))}return}
+  if(o&&proj&&down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>=7)mine=true;
   if(e.pointerType==='mouse'&&!o){hover=pickAt(e);cv.classList.toggle('hit',hover>=0)}});
 const up=e=>{ptr.delete(e.pointerId);pinch=0;if(!held&&down&&e.type==='pointerup'&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<7){const i=pickAt(e);if(i>=0)show(i,true)}if(!ptr.size)down=null};
 addEventListener('pointerup',e=>{if(ptr.has(e.pointerId))up(e)});addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>hover=-1);
@@ -626,7 +633,7 @@ $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.data
 
 /* proyectos */
 let lvl=0;
-const relayout=()=>{arrange();hover=-1;fit(calm.matches)};
+const relayout=()=>{mine=false;camMode();arrange();hover=-1;fit(calm.matches)};
 const openLab=()=>{document.body.classList.add('lab');const was=proj;proj=null;$('lname').textContent='Proyectos';$('lx').textContent='Cerrar';$('lf').hidden=false;$('lf').style.display='';
   const w=$('with').value,l=PROY.map((p,i)=>[p,i]).filter(([p])=>(!lvl||p[1]===lvl)&&(w===''||p[2].includes(+w)));
   $('lb').innerHTML=`<p><b>${l.length} ${l.length===1?'idea':'ideas'}</b> para hacer solo con piezas de tu kit.</p>`+(l.length?l.map(([p,i])=>`<button class="it" data-p="${i}"><b>${p[0]}</b>${p[3]}<br><small>${NIVEL[p[1]]} · ${p[2].length===1?'1 pieza':p[2].length+' piezas'} más la base</small></button>`).join(''):'<p>No hay ideas de ese nivel con esta pieza. Probá con otro nivel.</p>');
@@ -658,7 +665,7 @@ let last=performance.now(),T=0,fade=0;
 const tick=now=>{
   requestAnimationFrame(tick);const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;T+=dt;const ease=(a,b,s)=>a+(b-a)*(1-Math.exp(-s*dt));
   fade=held?(calm.matches?1:Math.min(1,fade+dt*3.2)):(calm.matches?0:Math.max(0,fade-dt*3.2));
-  if(goal){cam.position.lerp(goal.p,1-Math.exp(-6*dt));ctl.target.lerp(goal.t,1-Math.exp(-6*dt));if(cam.position.distanceTo(goal.p)<.02)goal=null}
+  if(goal){const a=1-Math.exp(-6*dt),S=new THREE.Spherical(),c=S.clone().setFromVector3(cam.position.clone().sub(ctl.target)),g=S.setFromVector3(goal.p.clone().sub(goal.t)),dth=Math.atan2(Math.sin(g.theta-c.theta),Math.cos(g.theta-c.theta));c.theta+=dth*a;c.phi+=(g.phi-c.phi)*a;c.radius+=(g.radius-c.radius)*a;ctl.target.lerp(goal.t,a);cam.position.setFromSpherical(c).add(ctl.target);if(cam.position.distanceTo(goal.p)<.02)goal=null}
   if(Math.abs(off[0]-offT[0])+Math.abs(off[1]-offT[1])>.3){off=off.map((v,i)=>calm.matches?offT[i]:ease(v,offT[i],7));cam.setViewOffset(cv.clientWidth,cv.clientHeight,...off,cv.clientWidth,cv.clientHeight)}
   ctl.update();ctl.target.set(Math.max(-cols/2,Math.min(cols/2,ctl.target.x)),0,Math.max(-rows/2,Math.min(rows/2,ctl.target.z)));
   renderer.clear();
