@@ -100,7 +100,7 @@ const DATA=[
 {"name":"Llavero RFID","cat":"modulo","w":2,"h":2,"qty":"1 unidad","desc":"Lleva un chip con un número propio. No usa batería: se activa con la energía del lector.","idea":"Leé su número y guardalo como la llave autorizada de tu proyecto."},
 {"name":"Tarjeta RFID","cat":"modulo","w":3,"h":2,"qty":"1 unidad","desc":"Hace lo mismo que el llavero, en formato de tarjeta. Adentro tiene un chip y una antena muy fina.","idea":"Registrá quién entra: el llavero para una persona y la tarjeta para otra."},
 {"name":"Módulo reloj de tiempo real DS1302","cat":"modulo","w":3,"h":2,"qty":"1 unidad","desc":"Lleva la hora y la fecha. Con su pila sigue contando aunque la placa esté apagada.","idea":"Programá un riego o una alarma a una hora fija."},
-{"name":"Pantalla LCD 1602A","cat":"luz","w":5,"h":3,"qty":"1 unidad","desc":"Muestra 2 renglones de 16 letras o números, con luz de fondo azul.","idea":"Escribí tu nombre y debajo la temperatura que lee el DHT11."}
+{"name":"Pantalla LCD 1602A","cat":"luz","w":5,"h":3,"qty":"1 unidad","desc":"Muestra 2 renglones de 16 letras o números, con luz de fondo azul. Trae atrás un adaptador I2C, así que se conecta con solo 4 cables: GND, VCC, SDA y SCL.","idea":"Escribí tu nombre y debajo la temperatura que lee el DHT11."}
 ];
 /* proyectos: nombre, nivel, piezas, descripción, pasos */
 const PROY=[
@@ -132,29 +132,29 @@ const PROY=[
 ["Piano de 16 teclas",2,[13,10,4],"Cada tecla del teclado toca una nota.","El teclado se lee por filas y columnas.|Cada tecla tiene asignada una nota.|El buzzer pasivo suena mientras la mantenés apretada."],
 ["Simón dice",2,[13,7,10,8,4],"Repetí la secuencia de luces, cada vez más larga.","El programa agrega un paso al azar y lo muestra con LED y sonidos.|El jugador la repite con cuatro teclas.|Si se equivoca, suena el final y empieza de nuevo."],
 ["Cartel luminoso",2,[24,11,8,4],"Dibujos y letras que se mueven en la matriz.","Dibujá cada figura como 8 filas de unos y ceros.|El 74HC595 maneja las columnas y la placa las filas, con resistencias.|El programa recorre las filas muy rápido para formar la imagen."],
-["Calculadora",2,[13,35,9,8,4],"Suma, resta, multiplica y divide.","Usá 10 teclas para números y 6 para operaciones.|El programa guarda los dos números y la operación.|La LCD muestra la cuenta y el resultado."],
-["Temporizador de cocina",2,[13,35,10,9,8,4],"Marcás los minutos y te avisa al terminar.","Escribí el tiempo con el teclado.|La LCD muestra la cuenta regresiva.|Al llegar a cero, suena el buzzer hasta que toques una tecla."],
-["Lector de tarjetas",2,[31,32,33,35,9,8,4],"Muestra el número único de cada tarjeta.","Acercá la tarjeta o el llavero al lector.|El programa lee su número y lo compara con los conocidos.|La LCD muestra a quién pertenece."],
+["Calculadora",2,[13,35,4],"Suma, resta, multiplica y divide.","Usá 10 teclas para números y 6 para operaciones.|El programa guarda los dos números y la operación.|La LCD muestra la cuenta y el resultado."],
+["Temporizador de cocina",2,[13,35,10,4],"Marcás los minutos y te avisa al terminar.","Escribí el tiempo con el teclado.|La LCD muestra la cuenta regresiva.|Al llegar a cero, suena el buzzer hasta que toques una tecla."],
+["Lector de tarjetas",2,[31,32,33,35,4],"Muestra el número único de cada tarjeta.","Acercá la tarjeta o el llavero al lector.|El programa lee su número y lo compara con los conocidos.|La LCD muestra a quién pertenece."],
 ["Apuntador con joystick",2,[29,26,4],"Dirigís el servo con la palanca.","La placa lee cuánto se inclina el joystick.|El programa suma o resta grados de a poco.|El servo se queda donde lo dejaste al soltar."],
 ["Seguidor de luz",2,[19,26,8],"Gira solo hacia donde hay más luz, como un girasol.","Poné dos fotorresistencias separadas sobre el brazo del servo.|El programa compara cuál recibe más luz.|El servo gira hacia ese lado hasta igualarlas."],
 ["Base giratoria para fotos",2,[27,28,29,4],"Hace girar un objeto a la velocidad que elijas.","El joystick define la dirección y la velocidad.|El ULN2003 le da corriente al motor.|El motor gira en pasos parejos. Usá objetos livianos."],
 ["Reloj de aguja",2,[34,27,28,4],"Un segundero de verdad movido por el motor.","El DS1302 entrega la hora exacta.|El programa calcula cuántos pasos corresponden.|El motor mueve la aguja y corrige los restos para no atrasarse."],
 ["Despertador",3,[34,22,11,10,29,8,4],"Un reloj con alarma que se ajusta con la palanca.","Partí del reloj digital.|El joystick cambia la hora de la alarma.|Cuando coinciden, suena hasta que aprietes la palanca."],
-["Cerradura con clave",3,[13,26,35,10,9,8,4],"Solo se abre con el código correcto.","Escribís la clave y la LCD muestra asteriscos.|El programa la compara con la guardada.|Si es correcta, el servo mueve el pasador; si falla tres veces, suena la alarma."],
+["Cerradura con clave",3,[13,26,35,10,4],"Solo se abre con el código correcto.","Escribís la clave y la LCD muestra asteriscos.|El programa la compara con la guardada.|Si es correcta, el servo mueve el pasador; si falla tres veces, suena la alarma."],
 ["Cerradura con tarjeta",3,[31,32,33,26,10,7,8,4],"Abrís con el llavero, como en un hotel.","Guardá el número del llavero autorizado.|Al acercarlo, se prende el LED verde y el servo abre.|Una tarjeta desconocida prende el rojo y suena."],
 ["Caja fuerte de doble seguridad",3,[31,32,33,13,26,10,4],"Pide la tarjeta y después la clave.","El programa espera primero una tarjeta válida.|Recién entonces acepta la clave, con un límite de tiempo.|Si las dos son correctas, el servo abre."],
-["Control de asistencia",3,[31,32,33,34,35,9,8,4],"Registra quién llegó y a qué hora.","Cada persona tiene su tarjeta o llavero.|El programa une el número leído con la hora del DS1302.|La LCD saluda y el registro sale por el Monitor Serie."],
+["Control de asistencia",3,[31,32,33,34,35,4],"Registra quién llegó y a qué hora.","Cada persona tiene su tarjeta o llavero.|El programa une el número leído con la hora del DS1302.|La LCD saluda y el registro sale por el Monitor Serie."],
 ["Culebrita",3,[24,11,29,8,4],"El juego clásico en la matriz de 8x8.","El joystick cambia la dirección.|El programa guarda el cuerpo como una lista de puntos y revisa los choques.|La matriz redibuja todo en cada movimiento."],
 ["Pong de un jugador",3,[24,11,9,8,4],"Que no se te escape la pelota.","El potenciómetro mueve la paleta.|El programa calcula los rebotes en paredes y paleta.|La velocidad sube con cada acierto."],
-["Comedero para mascotas",3,[34,26,35,9,8,4],"Suelta comida a la hora programada.","El DS1302 lleva la hora.|A la hora elegida, el servo abre una compuerta unos segundos.|La LCD muestra cuándo toca la próxima comida."],
-["Termostato",3,[14,30,35,10,9,8,4],"Prende un aparato cuando hace demasiado calor.","El DHT11 mide la temperatura.|El programa usa un límite para prender y otro para apagar, así el relé no salta todo el tiempo.|La LCD muestra la lectura y el estado."],
-["Central de alarma",3,[17,15,12,16,35,10,9,8,4],"Vigila fuego, agua, movimiento y ruido a la vez.","El programa revisa los cuatro sensores por turnos.|Si uno se activa, la LCD dice cuál fue.|El buzzer usa un sonido distinto para cada peligro."],
-["Casa inteligente en maqueta",3,[14,19,20,21,30,35,9,8,4],"Clima, luz automática y control remoto en un solo proyecto.","La LCD muestra temperatura y humedad.|El relé prende una luz de bajo voltaje cuando oscurece.|El control remoto permite pasar a modo manual."],
+["Comedero para mascotas",3,[34,26,35,4],"Suelta comida a la hora programada.","El DS1302 lleva la hora.|A la hora elegida, el servo abre una compuerta unos segundos.|La LCD muestra cuándo toca la próxima comida."],
+["Termostato",3,[14,30,35,10,4],"Prende un aparato cuando hace demasiado calor.","El DHT11 mide la temperatura.|El programa usa un límite para prender y otro para apagar, así el relé no salta todo el tiempo.|La LCD muestra la lectura y el estado."],
+["Central de alarma",3,[17,15,12,16,35,10,4],"Vigila fuego, agua, movimiento y ruido a la vez.","El programa revisa los cuatro sensores por turnos.|Si uno se activa, la LCD dice cuál fue.|El buzzer usa un sonido distinto para cada peligro."],
+["Casa inteligente en maqueta",3,[14,19,20,21,30,35,8,4],"Clima, luz automática y control remoto en un solo proyecto.","La LCD muestra temperatura y humedad.|El relé prende una luz de bajo voltaje cuando oscurece.|El control remoto permite pasar a modo manual."],
 ["Ascensor en maqueta",3,[27,28,20,21,23,8,4],"Elegís el piso y el motor lleva la cabina.","El control remoto manda el número de piso.|El programa calcula los pasos entre pisos y el motor enrolla un hilo.|El display muestra el piso actual."]
 ];
 const BASE=[0,1,2,3],NIVEL=['','Fácil','Intermedio','Avanzado'];
-const BIB={14:'DHT sensor library',20:'IRremote',31:'MFRC522',13:'Keypad',35:'LiquidCrystal',26:'Servo',27:'Stepper',34:'Rtc by Makuna'};
-const OJO={31:'El lector RFID va a 3,3 V, no a 5 V.',30:'Usá el relé solo con cargas de bajo voltaje, nunca con la corriente de la pared.',35:'El potenciómetro ajusta el contraste de la LCD.',26:'Si el servo reinicia la placa, alimentalo con una fuente de 5 V aparte y uní los GND.'};
+const BIB={14:'DHT sensor library',20:'IRremote',31:'MFRC522',13:'Keypad',35:'LiquidCrystal I2C',26:'Servo',27:'Stepper',34:'Rtc by Makuna'};
+const OJO={31:'El lector RFID va a 3,3 V, no a 5 V.',30:'Usá el relé solo con cargas de bajo voltaje, nunca con la corriente de la pared.',35:'Si la pantalla prende pero no se ven letras, girá despacio el tornillo azul de atrás.',26:'Si el servo reinicia la placa, alimentalo con una fuente de 5 V aparte y uní los GND.'};
 const $=i=>document.getElementById(i),PI=Math.PI;
 const FONT='"Barlow Semi Condensed",Arial,sans-serif';
 const lin=c=>new THREE.Color(c).convertSRGBToLinear();
@@ -367,6 +367,7 @@ p=>{ // RTC
   const h=(l,w,c,z)=>p.part(198,100,z,()=>p.box(198-w/2,100-l,w,l+6,z,2,c)),a=h(38,3,'#d3271f',52),b=h(24,6,'#24282c',49);p.cyl(198,100,5,46,10,'#24282c');p.on((t,o)=>{if(o){a.rotation.y=-Math.floor(t*2)*PI/6;b.rotation.y=1-t*.1}})},
 p=>{ // LCD
   p.pcb(22,34,456,232,'#12743f',hole4(22,34,456,232,9,20));times(16,i=>{p.cyl(86+i*20,52,7,19,1.5,GOLD,'m',7,16);p.cyl(86+i*20,52,3,20,1,'#241804','p',3,10)});for(const r of [[44,78,412,22],[44,206,412,22],[44,78,22,150],[434,78,22,150]])p.box(...r,19,58,'#1d1e22');p.box(60,94,380,118,19,46,'#111');[[80,72],[240,72],[400,72],[80,222],[240,222],[400,222]].forEach(([x,y])=>p.box(x,y,26,12,19,59,'#34363b','m'));p.silk(19,g=>text(g,250,250,'1602A',16));
+  p.box(24,56,190,104,-12,18,'#17181b');p.box(20,60,16,92,-8,16,BLACK);times(4,i=>p.box(-16,67+i*24,40,6,-2,6,GOLD,'m'));p.box(150,72,44,44,-26,14,'#1c5fd0');p.box(72,80,70,48,-20,8,'#25272b');
   const S='Hola, mundo!    Temp: 24 C  58% ';let last=-1;const d=p.silk(65,(g,n)=>{const q=g.createLinearGradient(66,100,434,206);q.addColorStop(0,'#3d66ff');q.addColorStop(1,'#1a37c8');g.fillStyle=q;g.fillRect(66,100,368,106);times(32,i=>{const x=76+i%16*21.8,y=110+(i>>4)*45;g.fillStyle='rgba(12,30,130,.5)';g.fillRect(x,y,19,40);if(i<n){g.font='700 32px "Courier New",monospace';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f4f8ff';g.fillText(S[i],x+9.5,y+21)}})},66,100,368,106,2,true);p.on((t,o)=>{const k=o?Math.min(32,Math.floor(t%7*9)):32;if(k!=last){last=k;d(k)}})}
 ];
 function times2(n,f){return Array.from({length:n},(_,i)=>f(i))}
@@ -375,14 +376,14 @@ function times2(n,f){return Array.from({length:n},(_,i)=>f(i))}
    ARM: qué se conecta en cada proyecto y a qué pin, en el orden de PROY.
    planArm() es puro cálculo: ubica piezas y cables hueco por hueco y arma los textos. */
 const ARM=['led:r13,y12,g11','led:y2,y3,r4,r5,r6,r7,y8,y9','ldr:A0 led:y9','pot:A0 led:g9','pot:A0 rgb:9,10,11','seg1:2,3,4,5,6,7,8 tilt:10','tilt:2 buzA:8','flame:2 led:r13 buzA:8','water:A0 led:g11,y12,r13 buzA:8','sound:-,2 led:y13','buzP:8','ldr:A0 buzP:8','led:y13 buzP:8','pot:A0 servo:9','sr:11,12,8 qled:r,r,r,r,g,g,g,g',
-'led:r13,y12,g11 seg1:2,3,4,5,6,7,8 buzA:9','ntc:A0 rgb:9,10,11','lcdi:A4,A5 dht:7','rtc:6,7,9 sr:11,12,8 seg4:2,3,4,5','sr:11,12,8 seg4:2,3,4,5 joy:-,-,9','ir:11 led:r5,y6,g7','ir:11 servo:9','ldr:A0 step:8,9,10,11','sound:A0,- led:g2,g3,y4,y5,r6,r7','led:g13 joy:-,-,2 buzA:8','key:9,8,7,6,5,4,3,2 buzP:10','key:9,8,7,6,5,4,3,2 led:r10,y11,g12,r13 buzP:A0','sr:11,12,10 mat:2,3,4,5,6,7,8,9','lcd:12,11,5,4,3,2 key:9,8,7,6,A0,A1,A2,A3','lcd:12,11,5,4,3,2 key:9,8,7,6,A0,A1,A2,A3 buzA:10','rfid:10,13,11,12,9 lcd:7,6,5,4,3,2','joy:A0,-,- servo:9','ldr:A0 ldr:A1 servo:9','joy:A0,-,2 step:8,9,10,11','rtc:5,6,7 step:8,9,10,11',
-'rtc:6,7,9 sr:11,12,8 seg4:2,3,4,5 joy:A0,A1,A2 buzA:10','lcd:12,11,5,4,3,2 key:9,8,7,6,A0,A1,A2,A3 servo:10 buzA:13','rfid:10,13,11,12,9 led:g5,r6 buzA:4 servo:3','rfid:10,13,11,12,9 key:2,3,4,5,6,7,8,A0 buzA:A2 servo:A1','rfid:10,13,11,12,9 rtc:A0,A1,A2 lcd:7,6,5,4,3,2','sr:11,12,10 mat:2,3,4,5,6,7,8,9 joy:A0,A1,-','sr:11,12,10 mat:2,3,4,5,6,7,8,9 pot:A0','rtc:6,7,8 lcd:12,11,5,4,3,2 servo:9','dht:7 lcd:12,11,5,4,3,2 buzA:9 relay:8','flame:7 water:A0 sound:-,9 tilt:8 lcd:12,11,5,4,3,2 buzP:10','dht:7 ldr:A0 ir:8 lcd:12,11,5,4,3,2 relay:9','ir:12 seg1:2,3,4,5,6,7,13 step:8,9,10,11'];
+'led:r13,y12,g11 seg1:2,3,4,5,6,7,8 buzA:9','ntc:A0 rgb:9,10,11','lcdi:A4,A5 dht:7','rtc:6,7,9 sr:11,12,8 seg4:2,3,4,5','sr:11,12,8 seg4:2,3,4,5 joy:-,-,9','ir:11 led:r5,y6,g7','ir:11 servo:9','ldr:A0 step:8,9,10,11','sound:A0,- led:g2,g3,y4,y5,r6,r7','led:g13 joy:-,-,2 buzA:8','key:9,8,7,6,5,4,3,2 buzP:10','key:9,8,7,6,5,4,3,2 led:r10,y11,g12,r13 buzP:A0','sr:11,12,10 mat:2,3,4,5,6,7,8,9','lcdi:A4,A5 key:9,8,7,6,A0,A1,A2,A3','lcdi:A4,A5 key:9,8,7,6,A0,A1,A2,A3 buzA:10','rfid:10,13,11,12,9 lcdi:A4,A5','joy:A0,-,- servo:9','ldr:A0 ldr:A1 servo:9','joy:A0,-,2 step:8,9,10,11','rtc:5,6,7 step:8,9,10,11',
+'rtc:6,7,9 sr:11,12,8 seg4:2,3,4,5 joy:A0,A1,A2 buzA:10','lcdi:A4,A5 key:9,8,7,6,A0,A1,A2,A3 servo:10 buzA:13','rfid:10,13,11,12,9 led:g5,r6 buzA:4 servo:3','rfid:10,13,11,12,9 key:2,3,4,5,6,7,8,A0 buzA:A2 servo:A1','rfid:10,13,11,12,9 rtc:A0,A1,A2 lcdi:A4,A5','sr:11,12,10 mat:2,3,4,5,6,7,8,9 joy:A0,A1,-','sr:11,12,10 mat:2,3,4,5,6,7,8,9 pot:A0','rtc:6,7,8 lcdi:A4,A5 servo:9','dht:7 lcdi:A4,A5 buzA:9 relay:8','flame:7 water:A0 sound:-,9 tilt:8 lcdi:A4,A5 buzP:10','dht:7 ldr:A0 ir:8 lcdi:A4,A5 relay:9','ir:12 seg1:2,3,4,5,6,7,13 step:8,9,10,11'];
 const planArm=str=>{
   const RY=[87.25,98.75,110.25,121.75,133.25,170.25,181.75,193.25,204.75,216.25],RL={'B+':45.25,'B-':59.25,'F+':237.25,'F-':251.25};
   const toks=str.split(' ').map(t=>{const [k,a]=t.split(':');return [k,a.split(',')]});
   const hx=c=>(48.25+15*c)/100-4,seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
   const CW=['#f7d22b','#2fa84f','#2f74e0','#8446c8','#f5f5f2','#8a5a32'],RED='#e2332c',BLK='#24262b',ORA='#f28a1c';
-  const has=k=>toks.some(t=>t[0]===k),lcd=has('lcd');
+  const has=k=>toks.some(t=>t[0]===k);
   const run=start=>{
     const used=new Set(),units=[],wires=[],res=[],steps=[],pw={};let cur=start,end=start,ci=0;
     const step=(t,d)=>{steps.push({t,d})},st=()=>steps.length-1;
@@ -395,7 +396,7 @@ const planArm=str=>{
     const cols=(n,ok=()=>true)=>{while(!ok(cur))cur++;const c=cur;cur+=n;end=cur;if(end>48)throw Error('no entra');return c};
     const rl=c=>c%6!=5&&!Object.keys(RL).some(k=>used.has(c+':'+k));
     /* placa */
-    const UX=lcd?1.6:has('lcdi')?-2:.4,US=.8,UZ=4,uno=n=>{n=String(n);take('uno'+n);let x,y=70;const D=['','','','G','13','12','11','10','9','8'].indexOf(n),A=['7','6','5','4','3','2','1','0'].indexOf(n);
+    const UX=has('lcdi')?-2:.4,US=.8,UZ=4,uno=n=>{n=String(n);take('uno'+n);let x,y=70;const D=['','','','G','13','12','11','10','9','8'].indexOf(n),A=['7','6','5','4','3','2','1','0'].indexOf(n);
       if(D>0)x=208+18*D;else if(A>=0)x=400+18*A;else{y=424;x=n[0]==='A'?432+18*n[1]:260+18*{'3.3V':3,'5V':4,GND:5}[n]}
       return {p:[UX+US*(x/100-3),.664,UZ+US*(y/100-2.5)],d:[0,1,0],n:'uno'+n,s:/^\d+$/.test(n)?'pin '+n:n==='3.3V'||n==='5V'||n==='GND'?n+' de la placa':'pin '+n}};
     const unit=(k,p,o={})=>{const u={k,p,st:st(),...o};units.push(u);return u};
@@ -445,10 +446,6 @@ const planArm=str=>{
       rfid:a=>{step('Acercá el lector RFID','Trabaja con 3,3 V. Si lo conectás a 5V se puede quemar.');const m=mod('rfid'),P=pins(['SDA','SCK','MOSI','MISO','IRQ','GND','RST','3.3V'],(i,n)=>m(66+24*i,396,n));step('Conectá el lector RFID','El pin IRQ queda libre. Mirá dos veces el cable de 3.3V antes de seguir.');wire(uno('3.3V'),P['3.3V'],ORA);pow('-',P.GND);['SDA','SCK','MOSI','MISO','RST'].forEach((n,i)=>wire(uno(a[i]),P[n]))},
       step:a=>{step('Uní el motor con su controlador','El conector blanco del motor entra de una sola manera en el módulo ULN2003.');const m=mod('uln'),q=mod('motor');['#e2332c','#f28a1c','#f7d22b','#ee6fa8','#2f74e0'].forEach((c,i)=>{const n='cable '+(i+1);wires.push({a:q(200+9*i,286,n,[0,0,1],14),b:m(230,118+15*i,'motor '+(i+1),[0,1,0],72),c,st:st(),own:1})});
         const I=['IN1','IN2','IN3','IN4'],P=pins(I,(i,n)=>m(78+24*i,290,n)),V=pins(['−','+'],(i,n)=>m(204+24*i,290,n));step('Conectá el controlador ULN2003','La energía del motor sale de la protoboard, no de un pin de la placa.');pow('+',V['+']);pow('-',V['−']);I.forEach((n,i)=>wire(uno(a[i]),P[n]))},
-      lcd:a=>{const c=potAt(),r=cols(2);step('Poné la pantalla LCD y su potenciómetro',`El potenciómetro ajusta el contraste. La resistencia de ${OHM[220]} protege la luz de fondo. Si tu pantalla vino sin pines, hay que soldárselos antes.`);const s=.8,X=UX-6*US/2-.9-2.5*s,Z=2.05+1.5*s;unit('mod',[X,0,Z],{key:'lcd',i:35,s,w:5*s,h:3*s,out:[-.7,.9]});placePot(c);R(r,220);
-        const N=['VSS','VDD','V0','RS','RW','E','D0','D1','D2','D3','D4','D5','D6','D7','A','K'],P=pins(N,(i,n)=>({p:[X+s*((86+20*i)/100-2.5),s*.2,Z+s*(.52-1.5)],d:[0,1,0],n:'lcd.'+n,s:`${n} (pin ${i+1}) de la LCD`}));
-        step('Dale energía a la pantalla','Son los pines de los extremos. El del medio del potenciómetro va a V0.');pow('+',F(c));pow('-',F(c+4));wire(F(c+2),P.V0);pow('-',P.VSS);pow('+',P.VDD);pow('-',P.RW);pow('+',B(r));wire(F(r),P.A,RED);pow('-',P.K);
-        step('Conectá los datos de la pantalla','Los pines D0 a D3 quedan libres: con cuatro cables de datos alcanza.');['RS','E','D4','D5','D6','D7'].forEach((n,i)=>wire(uno(a[i]),P[n]))},
       lcdi:a=>{const s=.8,X=UX+3*US+1.1+2.5*s,Z=4,Y=.24;step('Acercá la pantalla LCD','Tu pantalla trae atrás un adaptador I2C, así que usa solo 4 cables. No necesita potenciómetro ni resistencia.');unit('mod',[X,Y,Z],{key:'lcdi',i:35,s,w:5*s,h:3*s,out:[1.2,.6],i2c:1});
         const N=['GND','VCC','SDA','SCL'],P=pins(N,(i,n)=>({p:[X+s*(-.12-2.5),Y-s*.15,Z+s*((70+24*i)/100-1.5)],d:[-1,0,0],n:'lcdi.'+n,s:n+' de la LCD'}));
         step('Conectá la pantalla LCD','Guiate por los nombres impresos en el adaptador. SDA va siempre en A4 y SCL en A5. El tornillo azul de atrás ajusta el contraste.');pow('+',P.VCC);pow('-',P.GND);wire(uno(a[0]),P.SDA);wire(uno(a[1]),P.SCL)},
@@ -474,7 +471,7 @@ const planArm=str=>{
     const v=lk('+',RED);lk('-',BLK);
     steps[1].d=`${v?'El cable rojo lleva los 5V a la línea roja y el negro une GND con la línea azul.':'Este proyecto solo necesita unir GND con la línea azul.'}${wires.length-n0>1+v?' Los puentes de la derecha pasan la energía al otro lado.':''} Si las líneas de tu protoboard están cortadas al medio, unilas también.`;
     step('Enchufá el USB y probalo','Revisá los cables una vez más. Después conectá la placa a la computadora y cargá tu programa.');
-    unit('usb',[UX-3*US+.05*US,.36,UZ+US*(1.62-2.5)],{w:1,h:1,out:lcd?[-.1,3]:[-1.2,.6],lcd});
+    unit('usb',[UX-3*US+.05*US,.36,UZ+US*(1.62-2.5)],{w:1,h:1,out:[-1.2,.6]});
     if(has('rfid')){const [x,z]=pos.rfid;steps[st()].d+=' Al final, acercá la tarjeta o el llavero al lector.';unit('mod',[x-.1,.55,z-.55],{i:33,s:.55,w:1.65,h:1.1,out:[0,-2.6],air:1});unit('mod',[x+.35,.5,z+.55],{i:32,s:.55,w:1.1,h:1.1,out:[1.9,-2.2],air:1})}
     /* lados de cada pieza: nombre, signo, lugar y destino */
     const colOf=n=>+n.slice(3,-1),neg=n=>/^rail.-$|^unoGND$/.test(n),plus=n=>/^rail.\+$|^uno(5V|3\.3V)$/.test(n),ends=n=>wires.flatMap(w=>w.a.n===n?[[w.b,w]]:w.b.n===n?[[w.a,w]]:[]);
@@ -512,7 +509,7 @@ const MINI={
   sr:p=>{times(8,i=>[0,-60].forEach(y=>p.box(i*15-2,y-1.5,4,3,-20,24,STEEL,'m')));p.chip(-7.5,-53,120,46,8,'74HC595',2,20,17)},
   seg1:p=>{times(5,i=>[0,-83].forEach(y=>p.box(i*15-1.8,y-1.8,3.6,3.6,-20,26,STEEL,'m')));p.rbox(-8,-88,76,93,4,34,'#1b1c20','p',3,2);let last=-1;const d=p.silk(38,(g,n)=>{g.fillStyle='#131418';g.fillRect(-4,-84,68,85);g.save();g.transform(1,0,-.09,1,-4,0);seg7(g,11,-77,38,71,n);g.restore();g.fillStyle='#3a2020';g.beginPath();g.arc(57,-7,3.5,0,7);g.fill()},-4,-84,68,85,5,true);p.on((t,o)=>{const k=o?9-Math.floor(t)%10:8;if(k!==last){last=k;d(k)}})},
   seg4:p=>{times(6,i=>[0,-83].forEach(y=>p.box(i*15-1.8,y-1.8,3.6,3.6,-20,26,STEEL,'m')));p.rbox(-77,-88,229,93,4,34,'#1b1c20','p',3,2);let last=-1;const d=p.silk(38,(g,n,c)=>{g.fillStyle='#131418';g.fillRect(-73,-84,221,85);g.save();g.transform(1,0,-.09,1,-4,0);[1,2,n/10|0,n%10].forEach((v,i)=>seg7(g,-66+i*54+(i>1?6:0),-75,38,67,v));g.restore();g.fillStyle=c?'#ff3626':'#3a2020';[-54,-30].forEach(y=>{g.beginPath();g.arc(39,y,4,0,7);g.fill()})},-73,-84,221,85,4,true);p.on((t,o)=>{const k=o?Math.floor(t*2):90;if(k!==last){last=k;d((k>>1)%60,k%2==0)}})},
-  usb:(p,{lcd})=>{const k=p.wire(lcd?[[-52,0,0],[-80,4,-6],[-92,60,-24],[-92,190,-28],[-92,330,-28]]:[[-52,0,0],[-100,6,-10],[-170,60,-27],[-210,170,-28],[-215,330,-28]],8,'#1f67d2',50,10);p.box(-14,-20,26,40,-18,36,STEEL,'m');p.rbox(-56,-27,46,54,-22,44,'#2b78e6','p',7,4);p.pulse(k,'#fff',11,.5);p.pulse(k,'#fff',11,.5,.5)}
+  usb:p=>{const k=p.wire([[-52,0,0],[-100,6,-10],[-170,60,-27],[-210,170,-28],[-215,330,-28]],8,'#1f67d2',50,10);p.box(-14,-20,26,40,-18,36,STEEL,'m');p.rbox(-56,-27,46,54,-22,44,'#2b78e6','p',7,4);p.pulse(k,'#fff',11,.5);p.pulse(k,'#fff',11,.5,.5)}
 };
 const LIE={led:1,ldr:1,ntc:1,tilt:1,ir:1},TRAY={res:[.2,.75],led:[.42,.75],ldr:[.5,.7],ntc:[.4,.8],tilt:[.35,1],buz:[.75,.75],pot:[.95,1],ir:[.6,.9],sr:[1.4,.9],seg1:[.95,1.1],seg4:[2.5,1.1]};
 const makeBench=(plan,world)=>{
@@ -669,7 +666,7 @@ const openLab=()=>{document.body.classList.add('lab');const was=proj;proj=null;$
   relayout();const q=was&&$('lb').querySelector(`[data-p="${was.n}"]`);if(q)q.focus();else{$('lb').scrollTop=0;$('lname').focus({preventScroll:true})}};
 const closeLab=()=>{proj=null;document.body.classList.remove('lab');relayout();$('proy').focus({preventScroll:true})};
 const openProj=n=>{const p=PROY[n];proj={n,set:new Set([...BASE,...p[2]])};$('lname').textContent=p[0];$('lx').textContent='Volver';$('lf').style.display='none';
-  const i2c=/lcdi/.test(ARM[n]),bib=p[2].map(i=>i2c&&i===35?'LiquidCrystal I2C':BIB[i]).filter(Boolean),ojo=p[2].map(i=>i2c&&i===35?'Este armado es para una pantalla con adaptador I2C, la de 4 pines. Si prende pero no se ven letras, girá despacio el tornillo azul de atrás.':OJO[i]).filter(Boolean),bt=i=>`<button data-i="${i}">${DATA[i].name}</button>`;
+  const bib=p[2].map(i=>BIB[i]).filter(Boolean),ojo=p[2].map(i=>OJO[i]).filter(Boolean),bt=i=>`<button data-i="${i}">${DATA[i].name}</button>`;
   $('lb').innerHTML=`<p>${p[3]}</p><button id="arm">Armarlo paso a paso</button><p><b>Nivel:</b> ${NIVEL[p[1]].toLowerCase()}</p><h3>Cómo funciona</h3><ol>${p[4].split('|').map(x=>`<li>${x}</li>`).join('')}</ol><h3>Piezas que usa</h3><div class="pz">${p[2].map(bt).join('')}</div><h3>La base de siempre</h3><div class="pz">${BASE.map(bt).join('')}</div>`+(bib.length?`<h3>Bibliotecas para instalar</h3><p>${bib.join(', ')}.</p>`:'')+(ojo.length?`<h3>Tené en cuenta</h3>${ojo.map(x=>`<p>${x}</p>`).join('')}`:'');
   $('lb').scrollTop=0;relayout();$('lname').focus({preventScroll:true})};
 /* paso a paso */
