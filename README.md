@@ -1,205 +1,205 @@
-# Mesa del kit Arduino
+# Arduino kit table
 
-Página interactiva en español para aprender electrónica con un kit **Arduino UNO R3**: una mesa en 3D con 36 tipos de piezas y 47 proyectos con armado paso a paso.
+An interactive page in Spanish for learning electronics with an **Arduino UNO R3** kit: a 3D table with 36 types of parts and 47 projects with step-by-step assembly.
 
-## Qué se puede hacer
+## What you can do
 
-- **Explorar las piezas:** al tocar una, se levanta, se puede girar y muestra qué es, cuántas trae el kit y una idea para probar.
-- **Filtrar por tipo** o elegir una pieza desde la lista "Ir a una pieza".
-- **Ver proyectos:** con las piezas que usa cada uno, su nivel y cómo funciona. Se pueden filtrar por una pieza.
-- **Armar paso a paso:** muestra dónde va cada pieza y cable en la protoboard y a qué pin de la placa. Al tocar una pieza del armado se ven sus lados (+ y −).
-- **Controlar la vista:** girar, acercar y mover la cámara, y apagar la animación.
+- **Explore the parts:** tap one and it lifts up, can be rotated and shows what it is, how many come in the kit and an idea to try.
+- **Filter by type** or choose a part from the "Ir a una pieza" (Go to a part) list.
+- **Browse projects:** with the parts each one uses, its level and how it works. They can be filtered by part.
+- **Build step by step:** shows where each part and wire goes on the breadboard and which board pin it connects to. Tapping a part in the build shows its sides (+ and −).
+- **Control the view:** rotate, zoom and move the camera, and turn off the animation.
 
-## Cómo abrirlo
+## How to open it
 
-No hay que instalar ni compilar nada: abrí `index.html` en un navegador con WebGL. Se necesita internet, porque Three.js y las fuentes se cargan desde internet.
+There is nothing to install or build: open `index.html` in a browser with WebGL. An internet connection is required, because Three.js and the fonts are loaded from the internet.
 
-También se puede servir localmente:
+You can also serve it locally:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-y entrar a `http://localhost:8000`.
+and go to `http://localhost:8000`.
 
-## Pantalla LCD (adaptador I2C)
+## LCD screen (I2C adapter)
 
-La pantalla 1602A del kit trae soldado atrás un adaptador I2C, así que todos los armados la conectan con 4 cables:
+The kit's 1602A screen comes with an I2C adapter soldered to the back, so every build connects it with 4 wires:
 
-| Pin de la pantalla | Va a |
+| Screen pin | Goes to |
 |---|---|
-| GND | GND (línea azul de la protoboard) |
-| VCC | 5V (línea roja de la protoboard) |
+| GND | GND (blue line on the breadboard) |
+| VCC | 5V (red line on the breadboard) |
 | SDA | A4 |
 | SCL | A5 |
 
-No necesita potenciómetro ni resistencia. Si prende pero no se ven letras, girá despacio el tornillo azul del adaptador (contraste).
+It needs no potentiometer or resistor. If it turns on but no letters are visible, slowly turn the blue screw on the adapter (contrast).
 
-## Programas y librerías
+## Programs and libraries
 
-La página muestra cómo armar cada proyecto, pero no incluye el código de Arduino. Para programarlos con el Arduino IDE, según la pieza se usan estas librerías:
+The page shows how to build each project, but does not include the Arduino code. To program them with the Arduino IDE, these libraries are used depending on the part:
 
-| Pieza | Librería |
+| Part | Library |
 |---|---|
-| Sensor de temperatura y humedad DHT11 | `DHT sensor library` |
-| Receptor infrarrojo | `IRremote` |
-| Módulo lector RFID RC522 | `MFRC522` |
-| Teclado matricial 4x4 | `Keypad` |
-| Pantalla LCD 1602A | `LiquidCrystal I2C` |
-| Servomotor SG90 | `Servo` |
-| Motor paso a paso de 5 V | `Stepper` |
-| Módulo reloj de tiempo real DS1302 | `Rtc by Makuna` |
+| DHT11 temperature and humidity sensor | `DHT sensor library` |
+| Infrared receiver | `IRremote` |
+| RC522 RFID reader module | `MFRC522` |
+| 4x4 matrix keypad | `Keypad` |
+| 1602A LCD screen | `LiquidCrystal I2C` |
+| SG90 servo motor | `Servo` |
+| 5 V stepper motor | `Stepper` |
+| DS1302 real-time clock module | `Rtc by Makuna` |
 
-## Piezas del kit
+## Kit parts
 
-### Placa y conexiones
+### Board and connections
 
-| Pieza | Cantidad |
+| Part | Quantity |
 |---|---|
-| Placa UNO R3 compatible con Arduino | 1 unidad |
-| Cable USB azul | 1 unidad |
-| Protoboard MB-102 | 1 unidad |
-| Cables jumper para protoboard | 65 unidades |
-| Cables jumper macho-hembra | 1 paquete |
-| Cable adaptador para batería de 9 V | 1 unidad (sin batería) |
-| Caja organizadora | 1 unidad |
-| Resistencias surtidas | 30 unidades |
+| Arduino-compatible UNO R3 board | 1 |
+| Blue USB cable | 1 |
+| MB-102 breadboard | 1 |
+| Breadboard jumper wires | 65 |
+| Male-to-female jumper wires | 1 pack |
+| 9 V battery adapter cable | 1 (battery not included) |
+| Organizer box | 1 |
+| Assorted resistors | 30 |
 
-### Sensores
+### Sensors
 
-| Pieza | Cantidad |
+| Part | Quantity |
 |---|---|
-| Interruptores de inclinación tipo bola | 5 unidades |
-| Sensor de temperatura y humedad DHT11 | 1 unidad |
-| Sensor de nivel de agua | 1 unidad |
-| Módulo sensor de sonido | 1 unidad |
-| Módulo sensor de llama | 1 unidad |
-| Termistor | 1 unidad |
-| Fotorresistencias | 3 unidades |
-| Receptor infrarrojo | 1 unidad |
+| Ball tilt switches | 5 |
+| DHT11 temperature and humidity sensor | 1 |
+| Water level sensor | 1 |
+| Sound sensor module | 1 |
+| Flame sensor module | 1 |
+| Thermistor | 1 |
+| Photoresistors | 3 |
+| Infrared receiver | 1 |
 
-### Luces, pantallas y sonido
+### Lights, displays and sound
 
-| Pieza | Cantidad |
+| Part | Quantity |
 |---|---|
-| LED de colores | 15 unidades: 5 rojos, 5 amarillos y 5 verdes |
-| Buzzers | 2 unidades: 1 activo y 1 pasivo |
-| Display de 7 segmentos de 4 dígitos | 1 unidad |
-| Display de 7 segmentos de 1 dígito | 1 unidad |
-| Matriz de LED 8x8 | 1 unidad (figura como «matriz de tubos») |
-| Módulo LED RGB | 1 unidad |
-| Pantalla LCD 1602A | 1 unidad |
+| Colored LEDs | 15: 5 red, 5 yellow and 5 green |
+| Buzzers | 2: 1 active and 1 passive |
+| 4-digit 7-segment display | 1 |
+| 1-digit 7-segment display | 1 |
+| 8x8 LED matrix | 1 (listed as «matriz de tubos», "tube matrix") |
+| RGB LED module | 1 |
+| 1602A LCD screen | 1 |
 
-### Motores
+### Motors
 
-| Pieza | Cantidad |
+| Part | Quantity |
 |---|---|
-| Servomotor SG90 | 1 unidad |
-| Motor paso a paso de 5 V | 1 unidad |
-| Módulo controlador ULN2003 | 1 unidad |
+| SG90 servo motor | 1 |
+| 5 V stepper motor | 1 |
+| ULN2003 driver module | 1 |
 
-### Controles
+### Controls
 
-| Pieza | Cantidad |
+| Part | Quantity |
 |---|---|
-| Potenciómetro | 1 unidad |
-| Teclado matricial 4x4 | 1 unidad |
-| Control remoto infrarrojo | 1 unidad |
-| Módulo joystick | 1 unidad |
+| Potentiometer | 1 |
+| 4x4 matrix keypad | 1 |
+| Infrared remote control | 1 |
+| Joystick module | 1 |
 
-### Módulos y chips
+### Modules and chips
 
-| Pieza | Cantidad |
+| Part | Quantity |
 |---|---|
-| Circuito integrado 74HC595N | 1 unidad |
-| Módulo relé de 5 V | 1 unidad |
-| Módulo lector RFID RC522 | 1 unidad |
-| Llavero RFID | 1 unidad |
-| Tarjeta RFID | 1 unidad |
-| Módulo reloj de tiempo real DS1302 | 1 unidad |
+| 74HC595N integrated circuit | 1 |
+| 5 V relay module | 1 |
+| RC522 RFID reader module | 1 |
+| RFID key fob | 1 |
+| RFID card | 1 |
+| DS1302 real-time clock module | 1 |
 
-## Proyectos
+## Projects
 
-Además de las piezas de cada fila, los armados usan la base: Placa UNO R3 compatible con Arduino, Cable USB azul, Protoboard MB-102, Cables jumper para protoboard.
+The page shows the project names in Spanish. Besides the parts in each row, the builds use the base: Arduino-compatible UNO R3 board, Blue USB cable, MB-102 breadboard, Breadboard jumper wires.
 
-### Fácil (15)
+### Easy (15)
 
-| Proyecto | Piezas |
+| Project | Parts |
 |---|---|
-| Semáforo | LED de colores, Resistencias surtidas |
-| Luces del carro fantástico | LED de colores, Resistencias surtidas |
-| Luz nocturna automática | Fotorresistencias, Resistencias surtidas, LED de colores |
-| Regulador de brillo | Potenciómetro, LED de colores, Resistencias surtidas |
-| Lámpara de colores | Módulo LED RGB, Potenciómetro, Resistencias surtidas, Cables jumper macho-hembra |
-| Dado electrónico | Display de 7 segmentos de 1 dígito, Interruptores de inclinación tipo bola, Resistencias surtidas |
-| Alarma de movimiento | Interruptores de inclinación tipo bola, Buzzers |
-| Detector de fuego | Módulo sensor de llama, Buzzers, LED de colores, Resistencias surtidas, Cables jumper macho-hembra |
-| Aviso de nivel de agua | Sensor de nivel de agua, Buzzers, LED de colores, Resistencias surtidas, Cables jumper macho-hembra |
-| Luz con aplausos | Módulo sensor de sonido, LED de colores, Resistencias surtidas, Cables jumper macho-hembra |
-| Caja de música | Buzzers |
-| Theremin de luz | Fotorresistencias, Resistencias surtidas, Buzzers |
-| Mensajes en código Morse | LED de colores, Resistencias surtidas, Buzzers |
-| Barrera con perilla | Potenciómetro, Servomotor SG90 |
-| Contador binario | Circuito integrado 74HC595N, LED de colores, Resistencias surtidas |
+| Traffic light | Colored LEDs, Assorted resistors |
+| Knight Rider lights | Colored LEDs, Assorted resistors |
+| Automatic night light | Photoresistors, Assorted resistors, Colored LEDs |
+| Dimmer | Potentiometer, Colored LEDs, Assorted resistors |
+| Color lamp | RGB LED module, Potentiometer, Assorted resistors, Male-to-female jumper wires |
+| Electronic die | 1-digit 7-segment display, Ball tilt switches, Assorted resistors |
+| Motion alarm | Ball tilt switches, Buzzers |
+| Fire detector | Flame sensor module, Buzzers, Colored LEDs, Assorted resistors, Male-to-female jumper wires |
+| Water level alert | Water level sensor, Buzzers, Colored LEDs, Assorted resistors, Male-to-female jumper wires |
+| Clap-activated light | Sound sensor module, Colored LEDs, Assorted resistors, Male-to-female jumper wires |
+| Music box | Buzzers |
+| Light theremin | Photoresistors, Assorted resistors, Buzzers |
+| Morse code messages | Colored LEDs, Assorted resistors, Buzzers |
+| Knob-controlled barrier | Potentiometer, SG90 servo motor |
+| Binary counter | 74HC595N integrated circuit, Colored LEDs, Assorted resistors |
 
-### Intermedio (20)
+### Intermediate (20)
 
-| Proyecto | Piezas |
+| Project | Parts |
 |---|---|
-| Semáforo con cuenta regresiva | LED de colores, Display de 7 segmentos de 1 dígito, Buzzers, Resistencias surtidas |
-| Termómetro de colores | Termistor, Resistencias surtidas, Módulo LED RGB, Cables jumper macho-hembra |
-| Mini estación del clima | Sensor de temperatura y humedad DHT11, Pantalla LCD 1602A, Cables jumper macho-hembra |
-| Reloj digital | Módulo reloj de tiempo real DS1302, Display de 7 segmentos de 4 dígitos, Circuito integrado 74HC595N, Resistencias surtidas, Cables jumper macho-hembra |
-| Cronómetro | Display de 7 segmentos de 4 dígitos, Circuito integrado 74HC595N, Módulo joystick, Resistencias surtidas, Cables jumper macho-hembra |
-| Luces a control remoto | Receptor infrarrojo, Control remoto infrarrojo, LED de colores, Resistencias surtidas |
-| Barrera de parqueadero | Receptor infrarrojo, Control remoto infrarrojo, Servomotor SG90 |
-| Persiana automática | Fotorresistencias, Motor paso a paso de 5 V, Módulo controlador ULN2003, Resistencias surtidas, Cables jumper macho-hembra |
-| Medidor de ruido | Módulo sensor de sonido, LED de colores, Resistencias surtidas, Cables jumper macho-hembra |
-| Juego de reflejos | LED de colores, Módulo joystick, Buzzers, Resistencias surtidas, Cables jumper macho-hembra |
-| Piano de 16 teclas | Teclado matricial 4x4, Buzzers, Cables jumper macho-hembra |
-| Simón dice | Teclado matricial 4x4, LED de colores, Buzzers, Resistencias surtidas, Cables jumper macho-hembra |
-| Cartel luminoso | Matriz de LED 8x8, Circuito integrado 74HC595N, Resistencias surtidas, Cables jumper macho-hembra |
-| Calculadora | Teclado matricial 4x4, Pantalla LCD 1602A, Cables jumper macho-hembra |
-| Temporizador de cocina | Teclado matricial 4x4, Pantalla LCD 1602A, Buzzers, Cables jumper macho-hembra |
-| Lector de tarjetas | Módulo lector RFID RC522, Llavero RFID, Tarjeta RFID, Pantalla LCD 1602A, Cables jumper macho-hembra |
-| Apuntador con joystick | Módulo joystick, Servomotor SG90, Cables jumper macho-hembra |
-| Seguidor de luz | Fotorresistencias, Servomotor SG90, Resistencias surtidas |
-| Base giratoria para fotos | Motor paso a paso de 5 V, Módulo controlador ULN2003, Módulo joystick, Cables jumper macho-hembra |
-| Reloj de aguja | Módulo reloj de tiempo real DS1302, Motor paso a paso de 5 V, Módulo controlador ULN2003, Cables jumper macho-hembra |
+| Traffic light with countdown | Colored LEDs, 1-digit 7-segment display, Buzzers, Assorted resistors |
+| Color thermometer | Thermistor, Assorted resistors, RGB LED module, Male-to-female jumper wires |
+| Mini weather station | DHT11 temperature and humidity sensor, 1602A LCD screen, Male-to-female jumper wires |
+| Digital clock | DS1302 real-time clock module, 4-digit 7-segment display, 74HC595N integrated circuit, Assorted resistors, Male-to-female jumper wires |
+| Stopwatch | 4-digit 7-segment display, 74HC595N integrated circuit, Joystick module, Assorted resistors, Male-to-female jumper wires |
+| Remote-controlled lights | Infrared receiver, Infrared remote control, Colored LEDs, Assorted resistors |
+| Parking lot barrier | Infrared receiver, Infrared remote control, SG90 servo motor |
+| Automatic blind | Photoresistors, 5 V stepper motor, ULN2003 driver module, Assorted resistors, Male-to-female jumper wires |
+| Noise meter | Sound sensor module, Colored LEDs, Assorted resistors, Male-to-female jumper wires |
+| Reaction game | Colored LEDs, Joystick module, Buzzers, Assorted resistors, Male-to-female jumper wires |
+| 16-key piano | 4x4 matrix keypad, Buzzers, Male-to-female jumper wires |
+| Simon says | 4x4 matrix keypad, Colored LEDs, Buzzers, Assorted resistors, Male-to-female jumper wires |
+| Light-up sign | 8x8 LED matrix, 74HC595N integrated circuit, Assorted resistors, Male-to-female jumper wires |
+| Calculator | 4x4 matrix keypad, 1602A LCD screen, Male-to-female jumper wires |
+| Kitchen timer | 4x4 matrix keypad, 1602A LCD screen, Buzzers, Male-to-female jumper wires |
+| Card reader | RC522 RFID reader module, RFID key fob, RFID card, 1602A LCD screen, Male-to-female jumper wires |
+| Joystick pointer | Joystick module, SG90 servo motor, Male-to-female jumper wires |
+| Light tracker | Photoresistors, SG90 servo motor, Assorted resistors |
+| Rotating photo stand | 5 V stepper motor, ULN2003 driver module, Joystick module, Male-to-female jumper wires |
+| Clock with a hand | DS1302 real-time clock module, 5 V stepper motor, ULN2003 driver module, Male-to-female jumper wires |
 
-### Avanzado (12)
+### Advanced (12)
 
-| Proyecto | Piezas |
+| Project | Parts |
 |---|---|
-| Despertador | Módulo reloj de tiempo real DS1302, Display de 7 segmentos de 4 dígitos, Circuito integrado 74HC595N, Buzzers, Módulo joystick, Resistencias surtidas, Cables jumper macho-hembra |
-| Cerradura con clave | Teclado matricial 4x4, Servomotor SG90, Pantalla LCD 1602A, Buzzers, Cables jumper macho-hembra |
-| Cerradura con tarjeta | Módulo lector RFID RC522, Llavero RFID, Tarjeta RFID, Servomotor SG90, Buzzers, LED de colores, Resistencias surtidas, Cables jumper macho-hembra |
-| Caja fuerte de doble seguridad | Módulo lector RFID RC522, Llavero RFID, Tarjeta RFID, Teclado matricial 4x4, Servomotor SG90, Buzzers, Cables jumper macho-hembra |
-| Control de asistencia | Módulo lector RFID RC522, Llavero RFID, Tarjeta RFID, Módulo reloj de tiempo real DS1302, Pantalla LCD 1602A, Cables jumper macho-hembra |
-| Culebrita | Matriz de LED 8x8, Circuito integrado 74HC595N, Módulo joystick, Resistencias surtidas, Cables jumper macho-hembra |
-| Pong de un jugador | Matriz de LED 8x8, Circuito integrado 74HC595N, Potenciómetro, Resistencias surtidas, Cables jumper macho-hembra |
-| Comedero para mascotas | Módulo reloj de tiempo real DS1302, Servomotor SG90, Pantalla LCD 1602A, Cables jumper macho-hembra |
-| Termostato | Sensor de temperatura y humedad DHT11, Módulo relé de 5 V, Pantalla LCD 1602A, Buzzers, Cables jumper macho-hembra |
-| Central de alarma | Módulo sensor de llama, Sensor de nivel de agua, Interruptores de inclinación tipo bola, Módulo sensor de sonido, Pantalla LCD 1602A, Buzzers, Cables jumper macho-hembra |
-| Casa inteligente en maqueta | Sensor de temperatura y humedad DHT11, Fotorresistencias, Receptor infrarrojo, Control remoto infrarrojo, Módulo relé de 5 V, Pantalla LCD 1602A, Resistencias surtidas, Cables jumper macho-hembra |
-| Ascensor en maqueta | Motor paso a paso de 5 V, Módulo controlador ULN2003, Receptor infrarrojo, Control remoto infrarrojo, Display de 7 segmentos de 1 dígito, Resistencias surtidas, Cables jumper macho-hembra |
+| Alarm clock | DS1302 real-time clock module, 4-digit 7-segment display, 74HC595N integrated circuit, Buzzers, Joystick module, Assorted resistors, Male-to-female jumper wires |
+| Keypad lock | 4x4 matrix keypad, SG90 servo motor, 1602A LCD screen, Buzzers, Male-to-female jumper wires |
+| Card lock | RC522 RFID reader module, RFID key fob, RFID card, SG90 servo motor, Buzzers, Colored LEDs, Assorted resistors, Male-to-female jumper wires |
+| Double-security safe | RC522 RFID reader module, RFID key fob, RFID card, 4x4 matrix keypad, SG90 servo motor, Buzzers, Male-to-female jumper wires |
+| Attendance tracker | RC522 RFID reader module, RFID key fob, RFID card, DS1302 real-time clock module, 1602A LCD screen, Male-to-female jumper wires |
+| Snake | 8x8 LED matrix, 74HC595N integrated circuit, Joystick module, Assorted resistors, Male-to-female jumper wires |
+| Single-player Pong | 8x8 LED matrix, 74HC595N integrated circuit, Potentiometer, Assorted resistors, Male-to-female jumper wires |
+| Pet feeder | DS1302 real-time clock module, SG90 servo motor, 1602A LCD screen, Male-to-female jumper wires |
+| Thermostat | DHT11 temperature and humidity sensor, 5 V relay module, 1602A LCD screen, Buzzers, Male-to-female jumper wires |
+| Alarm control panel | Flame sensor module, Water level sensor, Ball tilt switches, Sound sensor module, 1602A LCD screen, Buzzers, Male-to-female jumper wires |
+| Model smart home | DHT11 temperature and humidity sensor, Photoresistors, Infrared receiver, Infrared remote control, 5 V relay module, 1602A LCD screen, Assorted resistors, Male-to-female jumper wires |
+| Model elevator | 5 V stepper motor, ULN2003 driver module, Infrared receiver, Infrared remote control, 1-digit 7-segment display, Assorted resistors, Male-to-female jumper wires |
 
-## Cómo está hecho
+## How it is made
 
-Todo está en `index.html`: HTML, estilos y JavaScript, con [Three.js](https://threejs.org/) r128 y `OrbitControls` desde CDN. Los modelos 3D se generan por código.
+Everything is in `index.html`: HTML, styles and JavaScript, with [Three.js](https://threejs.org/) r128 and `OrbitControls` from a CDN. The 3D models are generated by code.
 
-| Parte | Qué contiene |
+| Part | What it contains |
 |---|---|
-| `DATA` | Nombre, categoría, cantidad y textos de cada pieza |
-| `PROY` | Proyectos: nombre, nivel, piezas, descripción y cómo funciona |
-| `BIB` y `OJO` | Librería y advertencia de cada pieza |
-| `BUILD` | Modelo 3D de cada pieza, en el mismo orden que `DATA` |
-| `ARM` | Qué se conecta en cada proyecto y a qué pin, en el mismo orden que `PROY` |
-| `planArm()` | Ubica piezas y cables en la protoboard y arma los pasos |
-| `MINI` y `makeBench()` | Piezas y cables del banco de armado |
+| `DATA` | Name, category, quantity and texts for each part |
+| `PROY` | Projects: name, level, parts, description and how it works |
+| `BIB` and `OJO` | Library and warning for each part |
+| `BUILD` | 3D model of each part, in the same order as `DATA` |
+| `ARM` | What is connected in each project and to which pin, in the same order as `PROY` |
+| `planArm()` | Places parts and wires on the breadboard and puts together the steps |
+| `MINI` and `makeBench()` | Parts and wires of the assembly bench |
 
-## Cómo agregar un proyecto
+## How to add a project
 
-1. Sumá una entrada en `PROY`: nombre, nivel (1 a 3), índices de las piezas en `DATA` (desde 0), descripción y explicaciones separadas por `|`.
-2. Sumá su conexión en `ARM`, en la misma posición. Por ejemplo, `dht:7 lcdi:A4,A5` conecta el DHT11 al pin 7 y la pantalla por I2C.
-3. Abrí el proyecto en la página y recorré el armado completo.
+1. Add an entry to `PROY`: name, level (1 to 3), indexes of the parts in `DATA` (starting at 0), description and explanations separated by `|`.
+2. Add its wiring to `ARM`, in the same position. For example, `dht:7 lcdi:A4,A5` connects the DHT11 to pin 7 and the screen over I2C.
+3. Open the project on the page and go through the full build.
